@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L’Œil</title>
-<meta name="claude:search" content="Site de présentation de L’Œil, un outil qui se place entre une personne et son IA (ChatGPT, Claude, Gemini) : il prépare la demande, y joint les faits du projet, puis relit la réponse. Page noire et rouge avec un grand œil en caractères ASCII qui suit la lecture. On s’y inscrit à la bêta.">
-<meta name="description" content="Ton IA te donne la réponse de tout le monde. L’Œil lui montre ta situation, puis vérifie ce qu’elle te répond. Inscris-toi à la bêta.">
-<meta property="og:title" content="L’Œil — Ton IA répond sans te voir">
-<meta property="og:description" content="Il donne ta situation à ton IA, puis relit sa réponse. Bêta ouverte aux inscriptions.">
+<meta name="claude:search" content="Site de présentation de L’Œil, un outil où une IA répond et une deuxième contrôle sa réponse sur Internet, avec les sources. Une démo rejoue trois vraies vérifications. Page noire et rouge avec un grand œil en caractères ASCII qui suit la lecture. On s’y inscrit à la bêta.">
+<meta name="description" content="Une IA répond, une deuxième contrôle sur Internet, et tu reçois la réponse corrigée avec ses sources. Inscris-toi à la bêta.">
+<meta property="og:title" content="L’Œil — Ton IA peut se tromper. L’Œil vérifie.">
+<meta property="og:description" content="Une IA répond, une deuxième contrôle sur Internet, et tu reçois la réponse corrigée avec ses sources.">
 <meta property="og:image" content="https://wazapcmd.github.io/L-Oeil/apercu.jpg">
 <meta property="og:url" content="https://wazapcmd.github.io/L-Oeil/">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@ header,main,footer{position:relative;z-index:1}
 header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);z-index:2}
 header b{font-size:20px;letter-spacing:-.02em}
 h1,h2{margin:0;font-weight:680;letter-spacing:-.036em;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(42px,min(8.6vw,12.5svh),136px)}
+h1{font-size:clamp(40px,min(7.2vw,12.5svh),124px)}h1 span{display:block}
 h2{font-size:clamp(36px,5vw,68px)}
 p{margin:0;color:var(--dim);max-width:52ch;text-wrap:pretty}
 a{color:inherit}
@@ -38,8 +38,27 @@ a{color:inherit}
 .hero .place{width:min(1060px,104vw,calc((76svh - 290px)*1.94));min-width:min(330px,92vw);margin:auto -10vw}
 .hero p{margin:24px 0 28px;font-size:clamp(17px,1.6vw,21px)}
 
+.demo{max-width:1320px;margin:auto;padding:clamp(40px,6svh,80px) max(5vw,18px) clamp(56px,8vw,100px)}.demo h2{font-size:clamp(34px,4vw,56px)}.demo>.onglets{margin:18px 0 10px}
+.demo h2,.demo>.onglets{text-align:center;justify-content:center}
+.demo .onglets button{background:var(--up);color:var(--txt)}.demo .onglets button:hover{background:#362a2b}.demo .onglets [aria-pressed=true]{background:var(--txt);color:#1a1213}
+.scene2{position:relative}.scene2>.place{width:min(310px,62vw);margin:0 auto}
+.statut{text-align:center;margin:0 auto 12px;color:var(--txt);font-size:18px;font-weight:600;min-height:28px}
+.scenario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.scenario[hidden]{display:none}
+.demande{grid-column:1/-1;max-width:none;text-align:center;color:var(--txt);font-size:clamp(19px,2vw,26px);line-height:1.35;letter-spacing:-.015em;margin-bottom:12px}
+.premiere,.trouve{background:var(--card);border-radius:26px;padding:26px 28px}.premiere p{color:#d9cfcf;margin-top:12px;max-width:none}
+.scenario h3{margin:0 0 14px;font-size:15px;font-weight:600;color:var(--dim)}
+.premiere mark{background:linear-gradient(var(--red),var(--red)) 0 56%/100% 2px no-repeat;color:#ff9d92;transition:background-size .5s,color .4s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.trouve{background:var(--red);display:flex;flex-direction:column;transition:background .5s}.trouve h3{color:#4a0f09}.fix{background:#fff3f0;border-radius:18px;padding:16px 20px;margin-bottom:10px;transition:opacity .45s,transform .45s;transition-delay:calc(var(--n)*.55s)}
+.fix p{color:#1d0503;max-width:none}.fix a{display:inline-block;margin-top:8px;color:#a81b10;font-size:14px;font-weight:600;padding:4px 0}
+.bilan{margin-top:auto;padding-top:14px;color:#1d0503;font-size:19px;font-weight:650;line-height:1.35;letter-spacing:-.01em;max-width:none;transition:opacity .5s 1.2s}
+.premiere p,.demande{transition:opacity .5s}
+[data-pas="0"] .premiere p{opacity:0}[data-pas="0"] mark,[data-pas="1"] mark,[data-pas="2"] mark{background-size:0 2px;color:inherit}
+[data-pas="0"] .trouve,[data-pas="1"] .trouve,[data-pas="2"] .trouve{background:var(--card)}[data-pas="0"] .trouve h3,[data-pas="1"] .trouve h3,[data-pas="2"] .trouve h3{color:var(--dim)}
+[data-pas="0"] .fix,[data-pas="1"] .fix,[data-pas="2"] .fix{opacity:0;transform:translateY(16px);transition:none}[data-pas="0"] .bilan,[data-pas="1"] .bilan,[data-pas="2"] .bilan{opacity:0;transition:none}
+.bas{display:flex;align-items:center;justify-content:center;gap:12px 20px;flex-wrap:wrap;margin-top:24px}.bas p{font-size:14px;max-width:none}
+
 .preuve{background:#f8f3f1;color:#1a1213;padding:clamp(56px,8vw,110px) max(5vw,18px)}
-.preuve>div{max-width:1240px;margin:auto}
+.preuve .chapeau{color:#5d5051}.preuve>div{max-width:1240px;margin:auto}
 .onglets{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 30px}
 .onglets button{min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#e9dfdc;color:#1a1213;font:inherit;font-weight:600;cursor:pointer}.onglets button:hover{background:#ddd0cc}
 .onglets [aria-pressed=true],.onglets [aria-pressed=true]:hover{background:#1a1213;color:#f8f3f1}
@@ -103,7 +122,7 @@ footer p{font-size:14px;max-width:80ch}
  .garde{height:auto;top:0;padding:10px 0 14px;z-index:2;background:linear-gradient(var(--bg) 82%,transparent)}
  .garde .place{width:min(230px,58vw);margin:auto}
  .scene{min-height:88svh;justify-content:flex-start;padding:26px 0 70px}
- .gestes ol,.duel,dl{grid-template-columns:minmax(0,1fr)}article{padding:24px 22px}
+ .gestes ol,.duel,dl,.scenario{grid-template-columns:minmax(0,1fr)}article{padding:24px 22px}
  .beta .place{width:min(420px,88vw);margin:0 auto 26px}
  .bulle{margin-inline:8px}
 }
@@ -116,13 +135,39 @@ footer p{font-size:14px;max-width:80ch}
 <main>
 <section class="hero" data-etat="libre">
  <div class="place"></div>
- <h1>Ton IA répond sans te voir</h1>
- <p>Alors elle te donne la réponse de tout le monde. L’Œil lui montre ta situation, puis vérifie ce qu’elle te répond.</p>
+ <h1><span>Ton IA peut se tromper.</span> <span>L’Œil vérifie.</span></h1>
+ <p>Une première IA te répond. Une deuxième la contrôle sur Internet. L’Œil te rend la réponse corrigée, avec ses sources.</p>
  <a class="b" href="#beta">S’inscrire à la bêta</a>
 </section>
 
+<section class="demo" id="demo" data-etat="demo">
+ <h2>Regarde-le travailler</h2>
+ <div class="onglets" role="group" aria-label="Choisir une question"><button type="button" id="demo-0" aria-pressed="true">Un achat regretté</button><button type="button" id="demo-1" aria-pressed="false">Une pompe à chaleur</button><button type="button" id="demo-2" aria-pressed="false">Un bébé en mars</button></div>
+ <div class="scene2" data-pas="3">
+  <div class="place"></div>
+  <p class="statut" role="status">Vérifié en 35 secondes</p>
+  <div class="scenario" data-demo="0">
+   <p class="demande">« jai acheté un canapé en magasin hier je regrette comment je me fait rembourser »</p>
+   <div class="premiere"><h3>La première IA répond</h3><p>En France, un achat en magasin n’ouvre pas de droit de rétractation […]</p><p>Crédit affecté (crédit pour ce canapé) : <mark>vous avez 14 jours pour vous rétracter du crédit</mark>, ce qui annule en principe la vente. C’est votre meilleure piste.</p></div>
+   <div class="trouve"><h3>La deuxième vérifie et corrige</h3><div class="fix" style="--n:0"><p>Si tu as expressément demandé une livraison immédiate, tu n’as que <b>3 jours</b> pour que la rétractation du crédit annule automatiquement la vente.</p><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032226076/" target="_blank" rel="noopener">legifrance.gouv.fr</a></div><p class="bilan">Livraison demandée tout de suite ? Tu as onze jours de moins que prévu.</p></div>
+  </div>
+  <div class="scenario" data-demo="1" hidden>
+   <p class="demande">« je veux changer mon chauffage au gaz pour une pompe a chaleur combien l etat maide »</p>
+   <div class="premiere"><h3>La première IA répond</h3><p>MaPrimeRénov’ : 5 000 € (revenus très modestes), 4 000 € (modestes) […]</p><p>Prime énergie (CEE) : <mark>environ 2 500 à 5 000 €</mark> […]</p><p>Demande 3 devis à des <mark>artisans RGE</mark> […]</p></div>
+   <div class="trouve"><h3>La deuxième vérifie et corrige</h3><div class="fix" style="--n:0"><p>En 2026, son montant dépend notamment de la surface, de la zone et du fournisseur. <b>Cette fourchette n’est pas garantie.</b></p><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34421" target="_blank" rel="noopener">service-public.gouv.fr</a></div><div class="fix" style="--n:1"><p>Pour le Coup de pouce chauffage, <b>la pompe doit aussi être agréée</b>, pas seulement l’artisan.</p><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34421" target="_blank" rel="noopener">service-public.gouv.fr</a></div><p class="bilan">Avant de signer un devis : accepte l’offre de prime, et vérifie que la pompe est agréée.</p></div>
+  </div>
+  <div class="scenario" data-demo="2" hidden>
+   <p class="demande">« je vais être papa en mars combien de jours de congé jai droit »</p>
+   <div class="premiere"><h3>La première IA répond</h3><p>Tu as droit à 28 jours pour un enfant […] et tu peux ajouter 1 ou 2 mois de congé supplémentaire de naissance.</p><p>Donne les dates de tes congés au moins 1 mois à l’avance (pour le supplémentaire, <mark>15 jours s’il suit directement le congé de paternité</mark>).</p></div>
+   <div class="trouve"><h3>La deuxième vérifie et corrige</h3><div class="fix" style="--n:0"><p>Il faut aussi que ce congé <b>commence dans le mois suivant la naissance</b>. Sinon, le préavis est d’un mois.</p><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F39685" target="_blank" rel="noopener">service-public.gouv.fr</a></div><p class="bilan">28 jours, jusqu’à 2 mois en plus, et la bonne date pour prévenir ton patron.</p></div>
+  </div>
+ </div>
+ <div class="bas"><button type="button" class="b petit" id="rejouer">Rejouer</button><p>Vraies vérifications faites avec Claude et ChatGPT le 23 décembre 2026, raccourcies et accélérées. Règles françaises.</p></div>
+</section>
+
 <section class="preuve" data-etat="lit"><div>
- <h2>Même question, deux réponses</h2>
+ <h2>Et il lui montre ta situation</h2>
+ <p class="chapeau">Une IA qui ne te connaît pas te donne la réponse de tout le monde. L’Œil ajoute ce qui te concerne, et tout change.</p>
  <div class="onglets" role="group" aria-label="Choisir un exemple"><button type="button" id="cas-0" aria-pressed="true">Un week-end</button><button type="button" id="cas-1" aria-pressed="false">Une candidature</button><button type="button" id="cas-2" aria-pressed="false">Une petite boutique</button></div>
  <div class="duel" data-cas="0">
   <p class="question">« trouve nous un week end sympa en amoureux pas trop cher »</p>
@@ -156,12 +201,6 @@ footer p{font-size:14px;max-width:80ch}
    <p>Fini de tout réexpliquer à chaque discussion. L’Œil garde une fiche par projet et joint les lignes utiles, que tu parles à ChatGPT, Claude ou Gemini.</p>
    <div class="vue fiche"><small>Ma boutique de bougies</small><ul><li>Bougies faites main, vendues 18 € sur Instagram</li><li>Temps : 3 heures par semaine, seule</li><li data-non>À éviter : la publicité payante, déjà perdu 200 €</li></ul></div>
   </section>
-  <section class="scene" data-etat="surveille">
-   <h2>Il voit ce que tu aurais raté</h2>
-   <p>Une réponse d’IA a toujours l’air bonne. L’Œil la relit avec ta situation en tête, te dit ce qui cloche et écrit le message pour la corriger.</p>
-   <div class="vue"><small>La réponse de ton IA</small><p>Le contact avec la clientèle me plaît et <span class="barre">j’ai à cœur d’offrir un accueil chaleureux</span> […]</p><p style="padding-bottom:26px"><span class="barre">Souriante, dynamique et à l’écoute</span>, je sais m’organiser […]</p></div>
-   <div class="bulle"><svg viewBox="0 0 46 27" aria-hidden="true"><path d="M1 13.5Q23 -9 45 13.5Q23 36 1 13.5Z" fill="#ff4a3d"/><ellipse cx="23" cy="13.5" rx="2.6" ry="8" fill="#0a0708"/></svg>La lettre oublie tes 2 ans en boulangerie et enchaîne les phrases toutes faites.</div>
-  </section>
   <section class="scene" data-etat="ferme">
    <h2>Il ferme les yeux sur le privé</h2>
    <p>Les mails et téléphones qu’il repère sont masqués avant de partir. Et il ne lit ta copie que quand tu appuies.</p>
@@ -177,7 +216,7 @@ footer p{font-size:14px;max-width:80ch}
  <ol>
   <li><div class="touches"><kbd>⌘</kbd><kbd>C</kbd></div><b>Copie</b><p>Ton brouillon, ou la réponse de ton IA.</p></li>
   <li><div class="touches"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>U</kbd></div><b>Réveille L’Œil</b><p>Une bulle te dit quand c’est prêt.</p></li>
-  <li><div class="touches"><kbd>⌘</kbd><kbd>V</kbd></div><b>Colle</b><p>Le bon prompt, ou la relance qui corrige.</p></li>
+  <li><div class="touches"><kbd>⌘</kbd><kbd>V</kbd></div><b>Colle</b><p>La bonne demande, ou le message qui corrige ton IA.</p></li>
  </ol>
  <p>Le raccourci marche sur Mac. Sur Windows et Linux, tu fais la même chose dans la fenêtre de L’Œil.</p>
 </div></section>
@@ -185,10 +224,10 @@ footer p{font-size:14px;max-width:80ch}
 <section class="faq" data-etat="invite">
  <h2>Tu te demandes sûrement</h2>
  <dl>
-  <div><dt>Mon IA a déjà une mémoire, non ?</dt><dd>Oui, mais chacune garde la sienne. Avec L’Œil, tu vois chaque ligne, tu la corriges, et elle te suit d’une IA à l’autre.</dd></div>
+  <div><dt>ChatGPT cherche déjà sur Internet, non ?</dt><dd>Oui, mais c’est lui qui relit son propre travail. Avec L’Œil, c’est une autre IA qui le contrôle, et elle n’a aucune raison de lui faire confiance.</dd></div>
   <div><dt>Il faut savoir écrire des prompts ?</dt><dd>Non, c’est justement son travail. Tu écris comme tu parles.</dd></div>
-  <div><dt>Il a toujours raison ?</dt><dd>Non. Sur douze réponses de test, il a repéré les six mauvaises et critiqué à tort ou pour un détail deux des six bonnes. Il t’évite des pièges, tu gardes le dernier mot.</dd></div>
-  <div><dt>De quoi j’ai besoin ?</dt><dd>D’un Mac, d’un PC Windows ou Linux, et de ton compte Claude ou ChatGPT. Sans compte, L’Œil te prépare un message à coller dans ton IA.</dd></div>
+  <div><dt>Il a toujours raison ?</dt><dd>Non, et il te le dit : chaque correction montre sa source, et ce qu’il n’a pas pu confirmer est écrit noir sur blanc. Tu gardes le dernier mot.</dd></div>
+  <div><dt>De quoi j’ai besoin ?</dt><dd>D’un Mac, d’un PC Windows ou Linux, et de ton compte Claude ou ChatGPT. Avec les deux, ils se contrôlent l’un l’autre. Avec un seul, il se relit dans une discussion neuve.</dd></div>
  </dl>
 </section>
 
@@ -258,15 +297,16 @@ const spots=[...document.querySelectorAll('.place')],scenes=[...document.querySe
 let etat='libre',secret=false;
 function suivre(){
  const vh=innerHeight,r=spots.map(e=>e.getBoundingClientRect());
- const recit=$('.recit').getBoundingClientRect(),p=clamp(1-recit.top/vh);
- const petit=innerWidth<=820;
- let b=petit?(recit.top<vh?{x:r[1].left,y:r[1].top,w:r[1].width}:{x:r[0].left,y:r[0].top,w:r[0].width}):{x:r[0].left+(r[1].left-r[0].left)*p,y:r[0].top+(r[1].top-r[0].top)*p,w:r[0].width+(r[1].width-r[0].width)*p};
- if($('.gestes').getBoundingClientRect().bottom<vh*.98||recit.bottom<0)b={x:r[2].left,y:r[2].top,w:r[2].width};
+ const recit=$('.recit').getBoundingClientRect(),demo=$('.demo').getBoundingClientRect(),petit=innerWidth<=820;
+ const entre=(a,z,p)=>({x:a.left+(z.left-a.left)*p,y:a.top+(z.top-a.top)*p,w:a.width+(z.width-a.width)*p});
+ let b=entre(r[0],r[1],clamp(1-demo.top/vh));
+ if(recit.top<vh)b=petit?entre(r[2],r[2],0):entre(r[1],r[2],clamp(1-recit.top/vh));
+ if($('.gestes').getBoundingClientRect().bottom<vh*.98||recit.bottom<0)b=entre(r[3],r[3],0);
  cv.style.zIndex=petit&&recit.top<vh&&recit.bottom>0?3:0;
  cv.style.transform=`translate(${b.x}px,${b.y}px) scale(${b.w/1056})`;
  let best=1e9;for(const s of scenes){const q=s.getBoundingClientRect(),d=q.top<=vh/2&&q.bottom>=vh/2?0:min(abs(q.top-vh/2),abs(q.bottom-vh/2));if(d<best){best=d;etat=s.dataset.etat}}}
 // regard x, regard y, fente, paupière
-const ETATS={libre:[0,0,0,0],lit:[.2,.05,0,0],retient:[.14,-.1,0,.12],surveille:[.22,.06,1,.08],ferme:[0,0,0,1],invite:[.2,.03,0,0]};
+const ETATS={libre:[0,0,0,0],lit:[.2,.05,0,0],retient:[.14,-.1,0,.12],surveille:[.22,.06,1,.08],ferme:[0,0,0,1],demo:[0,0,0,0],invite:[.2,.03,0,0]};
 let mx=0,my=0,cx=0,cy=0,slit=0,lid=1,last=0,next=5;
 addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*.5;my=(e.clientY/innerHeight-.5)*.24},{passive:true});
 const t0=performance.now();
@@ -284,9 +324,23 @@ const bouge=()=>{const avant=etat;suivre();if(still&&avant!==etat)fixe()};
 addEventListener('scroll',bouge,{passive:true});addEventListener('resize',bouge);addEventListener('load',bouge);
 suivre();if(still)fixe();else{paint(1,0,0,0,.2);requestAnimationFrame(frame)}
 
-for(const b of document.querySelectorAll('.onglets button'))b.onclick=()=>{
- for(const x of document.querySelectorAll('.onglets button'))x.setAttribute('aria-pressed',x===b);
+for(const b of document.querySelectorAll('.preuve .onglets button'))b.onclick=()=>{
+ for(const x of document.querySelectorAll('.preuve .onglets button'))x.setAttribute('aria-pressed',x===b);
  for(const d of document.querySelectorAll('.duel'))d.hidden='cas-'+d.dataset.cas!==b.id};
+
+// La démo : la réponse arrive, l'œil se plisse, les corrections tombent.
+const scene=$('.scene2'),statut=$('.statut'),secondes=['35','40','36'];let cas=0,jeu=0,vue=false;
+const attends=ms=>new Promise(r=>setTimeout(r,ms));
+async function jouer(){
+ const moi=++jeu,pas=(n,texte,regard)=>{scene.dataset.pas=n;statut.textContent=texte;ETATS.demo=regard};
+ if(still)return pas(3,'Vérifié en '+secondes[cas]+' secondes',[0,0,0,0]);
+ for(const [n,texte,regard,ms] of [[0,'La question part',[0,.1,0,0],700],[1,'La première IA répond',[-.2,.12,0,0],2300],[2,'La deuxième vérifie sur Internet',[-.16,.1,1,.1],1300],[2,'Elle ouvre les sources officielles',[.14,.1,1,.1],1300]]){pas(n,texte,regard);await attends(ms);if(moi!==jeu)return}
+ pas(3,'Vérifié en '+secondes[cas]+' secondes',[.2,.12,0,0])}
+for(const b of document.querySelectorAll('.demo .onglets button'))b.onclick=()=>{
+ cas=+b.id.slice(5);for(const x of document.querySelectorAll('.demo .onglets button'))x.setAttribute('aria-pressed',x===b);
+ for(const d of document.querySelectorAll('.scenario'))d.hidden=+d.dataset.demo!==cas;jouer()};
+$('#rejouer').onclick=jouer;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();jouer()}},{threshold:.35}).observe(scene);
 
 // L'œil se ferme pendant qu'on écrit son adresse.
 const mail=$('#mail'),cache=v=>()=>{secret=v;if(still)fixe()};
