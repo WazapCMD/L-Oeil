@@ -41,29 +41,29 @@ a{color:inherit}
 .recit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 6vw;padding:0 max(5vw,18px);max-width:1480px;margin:auto}
 .garde{position:sticky;top:0;height:100svh;display:grid;align-items:center}
 .garde .place{width:100%}
-.scene{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:60px 0}
-.scene h2{font-size:clamp(40px,5.4vw,82px)}.scene>p{font-size:clamp(18px,1.55vw,22px)}
-.scene ul{list-style:none;margin:10px 0 0;padding:0;max-width:560px}.scene li{padding:15px 0;border-top:1px solid #ffffff1f;font-size:17px}
+.recit>div:last-child{padding:12svh 0 8svh}.scene{min-height:42svh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 0}
+.scene h2{font-size:clamp(34px,4.2vw,64px)}.scene>p{font-size:clamp(18px,1.55vw,22px)}
+.scene ul{list-style:none;margin:10px 0 0;padding:0;max-width:560px}.scene li{padding:12px 0;border-top:1px solid #ffffff1f;font-size:17px}
 
-.appli{background:var(--bg);padding:clamp(60px,9vw,130px) max(5vw,18px) 20px;text-align:center}.appli p{margin:18px auto clamp(30px,4vw,54px)}
-.appli img{display:block;width:min(1000px,100%);height:auto;margin:auto;border:1px solid #ffffff26;border-radius:18px}
-.fait{background:var(--bg);padding:clamp(60px,9vw,130px) max(5vw,18px)}.fait>div{max-width:1480px;margin:auto}
+.appli{background:var(--bg);padding:20px max(5vw,18px) 40px;text-align:center}.appli p{margin:18px auto clamp(30px,4vw,54px)}
+.appli img{display:block;width:min(680px,100%,calc(74svh*1.157));height:auto;margin:auto;border:1px solid #ffffff26;border-radius:18px}
+.fait{background:var(--bg);padding:clamp(32px,3.6vw,52px) max(5vw,18px)}.fait>div{max-width:1480px;margin:auto}
 .fait dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4.4vw,64px) 5vw}.fait dt{font-size:clamp(23px,2vw,30px);line-height:1.15}.fait dl>div{border-top:1px solid #ffffff1f;padding-top:22px}
 
-.gestes{background:var(--bg);padding:clamp(56px,9vw,120px) max(5vw,18px)}
+.gestes{background:var(--bg);padding:clamp(32px,3.6vw,52px) max(5vw,18px)}
 .gestes>div{max-width:1480px;margin:auto}
 .gestes p{color:var(--dim)}
-.gestes ol{list-style:none;padding:0;margin:clamp(34px,5vw,64px) 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw}
+.gestes ol{list-style:none;padding:0;margin:clamp(28px,3.4vw,44px) 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw}
 .touches{display:flex;gap:8px;margin-bottom:18px}
-kbd{display:grid;place-items:center;width:clamp(58px,6.4vw,92px);aspect-ratio:1;border-radius:20px;background:var(--up);color:var(--red);font:600 clamp(24px,2.7vw,38px) -apple-system,"Segoe UI",system-ui,sans-serif;box-shadow:inset 0 -5px 0 #00000080,inset 0 1px 0 #ffffff38}
+kbd{display:grid;place-items:center;width:clamp(54px,5vw,72px);aspect-ratio:1;border-radius:20px;background:var(--up);color:var(--red);font:600 clamp(22px,2.2vw,30px) -apple-system,"Segoe UI",system-ui,sans-serif;box-shadow:inset 0 -5px 0 #00000080,inset 0 1px 0 #ffffff38}
 .gestes li b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
 
 .chapeau{margin-top:18px;font-size:clamp(18px,1.6vw,21px)}
-.faq{max-width:1480px;margin:auto;padding:clamp(64px,9vw,130px) max(5vw,18px) 40px}
+.faq{max-width:1480px;margin:auto;padding:clamp(32px,3.6vw,52px) max(5vw,18px)}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw;margin:clamp(30px,4vw,56px) 0 0}
 dt{font-size:22px;font-weight:620;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}dd{margin:0;color:var(--dim);max-width:52ch}
 
-.beta{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px 6vw;padding:80px max(5vw,18px);max-width:1480px;margin:auto}
+.beta{min-height:76svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px 6vw;padding:50px max(5vw,18px);max-width:1480px;margin:auto}
 .beta h2{margin-bottom:18px}
 form{display:grid;gap:18px;margin-top:30px;max-width:520px}
 label,legend{font-size:15px;color:var(--dim);padding:0}
@@ -84,7 +84,8 @@ footer p{font-size:14px;max-width:80ch}
  .recit,.beta{display:block}
  .garde{height:auto;top:0;padding:10px 0 14px;z-index:2;background:linear-gradient(var(--bg) 82%,transparent)}
  .garde .place{width:min(230px,58vw);margin:auto}
- .scene{min-height:70svh;justify-content:flex-start;padding:26px 0 80px}
+ .recit>div:last-child{padding:0 0 30px}.scene{min-height:0;justify-content:flex-start;padding:18px 0 34px}
+ .appli img{width:min(330px,100%)}.scene ul{display:none}
  .gestes ol,dl,.fait dl{grid-template-columns:minmax(0,1fr)}
  .beta .place{width:min(420px,88vw);margin:0 auto 26px}
 }
@@ -105,6 +106,12 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){docum
  <p>Une première IA te répond. Une deuxième la contrôle sur Internet. L’Œil te rend la réponse corrigée, avec ses sources.</p>
  <a class="b" href="#beta">S’inscrire à la bêta</a>
 </section>
+
+<section class="appli" data-etat="lit"><div>
+ <h2>Voilà L’Œil</h2>
+ <p>Ton texte en haut, la demande prête à envoyer juste en dessous.</p>
+ <picture><source media="(max-width:820px)" srcset="appli-p.webp" width="860" height="1854"><img src="appli-g.webp" width="2000" height="1728" loading="lazy" alt="La fenêtre de L’Œil : un texte écrit vite pour un voyage à Lisbonne, la demande claire qu’il en a tirée, et le bouton pour obtenir une réponse vérifiée."></picture>
+</div></section>
 
 <div class="recit">
  <div class="garde"><div class="place"></div></div>
@@ -132,15 +139,9 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){docum
  </div>
 </div>
 
-<section class="appli" data-etat="lit"><div>
- <h2>Voilà L’Œil</h2>
- <p>Ton texte en haut, la demande prête à envoyer juste en dessous.</p>
- <picture><source media="(max-width:820px)" srcset="appli-p.webp" width="860" height="1802"><img src="appli-g.webp" width="2000" height="1728" loading="lazy" alt="La fenêtre de L’Œil : un texte écrit vite pour un voyage à Lisbonne, la demande claire qu’il en a tirée, et le bouton pour obtenir une réponse vérifiée."></picture>
-</div></section>
-
 <section class="fait" data-etat="lit"><div>
- <h2>Tout ce qu’il fait pour toi</h2>
- <dl><div><dt>Améliorer une demande</dt><dd>Une idée brouillonne devient une demande précise.</dd></div><div><dt>Répondre et vérifier</dt><dd>Deux IA travaillent l’une après l’autre, avec les sources.</dd></div><div><dt>Contrôler une réponse</dt><dd>Colle ce que ton IA t’a dit, il cherche ce qui cloche.</dd></div><div><dt>Vérifier une info</dt><dd>Vrai, faux ou incertain : il cherche sur Internet et montre ses sources.</dd></div><div><dt>Cacher tes infos</dt><dd>Mails, téléphones, cartes et mots de passe repérés sont remplacés.</dd></div><div><dt>Lancer un gros projet</dt><dd>Appli, site, jeu ou 3D : ton idée devient un plan complet, étape par étape, pour une IA qui code.</dd></div></dl>
+ <h2>Il sait aussi</h2>
+ <dl><div><dt>Contrôler une réponse</dt><dd>Colle ce que ton IA t’a dit, il cherche ce qui cloche.</dd></div><div><dt>Vérifier une info</dt><dd>Vrai, faux ou incertain : il cherche sur Internet et montre ses sources.</dd></div><div><dt>Lancer un gros projet</dt><dd>Appli, site, jeu ou 3D : ton idée devient un plan complet, étape par étape, pour une IA qui code.</dd></div></dl>
 </div></section>
 
 <section class="gestes" data-etat="lit"><div>
@@ -235,7 +236,7 @@ function suivre(){
  const vh=innerHeight,r=spots.map(e=>e.getBoundingClientRect());
  const recit=$('.recit').getBoundingClientRect(),petit=innerWidth<=820;
  const entre=(a,z,p)=>({x:a.left+(z.left-a.left)*p,y:a.top+(z.top-a.top)*p,w:a.width+(z.width-a.width)*p,h:a.height});
- let b=petit?(recit.top<vh?entre(r[1],r[1],0):entre(r[0],r[0],0)):entre(r[0],r[1],clamp(1-recit.top/vh));
+ let b=recit.top<vh?entre(r[1],r[1],0):entre(r[0],r[0],0);
  if(recit.bottom<0)b=entre(r[2],r[2],0);
  cv.style.zIndex=petit&&recit.top<vh&&recit.bottom>0?3:0;
  visible=b.y<vh&&b.y+b.h>0;
