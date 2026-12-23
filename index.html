@@ -16,6 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M2 23Q23 3 44 23Q23 43 2 23Z' fill='%23ff4a3d'/%3E%3Ccircle cx='23' cy='23' r='8' fill='%230a0708'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;--bg:#0a0708;--card:#171213;--up:#241c1d;--txt:#f8f3f1;--dim:#b0a5a6;--red:#ff4a3d}
+[data-theme=glace]{--bg:#07090c;--card:#11161b;--up:#1b2229;--dim:#a3adb5;--red:#66ccff}[data-theme=mono]{--bg:#080809;--card:#141415;--up:#1f1f21;--dim:#a6a6aa;--red:#e5e5ea}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -29,9 +30,9 @@ h2{font-size:clamp(36px,5vw,68px)}
 p{margin:0;color:var(--dim);max-width:52ch;text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--red);color:#1d0503;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s}
-.b:hover{background:#ff7468}
-.b.petit{min-height:44px;padding:0 20px;font-size:15px;background:var(--up);color:var(--txt)}.b.petit:hover{background:#362a2b}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--red);color:#140a0a;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s}
+.b:hover{background:color-mix(in srgb,var(--red) 80%,#fff)}
+.b.petit{min-height:44px;padding:0 20px;font-size:15px;background:var(--up);color:var(--txt)}.b.petit:hover{background:color-mix(in srgb,var(--up) 88%,#fff)}
 .place{aspect-ratio:1056/544}
 
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:76px max(5vw,18px) 6vh}
@@ -47,6 +48,12 @@ a{color:inherit}
 
 .appli{background:var(--bg);padding:20px max(5vw,18px) 40px;text-align:center}.appli p{margin:18px auto clamp(30px,4vw,54px)}
 .appli img{display:block;width:min(680px,100%,calc(74svh*1.157));height:auto;margin:auto;border:1px solid #ffffff26;border-radius:18px}
+/* Le même choix que dans l'application : la page, l'œil et l'image changent ensemble. */
+.teintes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:min(390px,100%);margin:0 auto clamp(30px,3.4vw,46px)}
+.teintes button{display:grid;gap:10px;padding:0;border:0;background:none;color:var(--dim);font:inherit;font-size:15px;border-radius:20px;cursor:pointer}
+.teintes button::before{content:"";height:72px;border-radius:20px;background:radial-gradient(75% 95% at 50% 112%,var(--c1),var(--c2) 42%,transparent),var(--c3);box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 1px 0 #ffffff33;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.teintes button:hover::before{transform:translateY(-3px)}.teintes [aria-pressed=true]{color:var(--txt);font-weight:600}
+.teintes [aria-pressed=true]::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--txt),0 14px 34px -8px var(--c2)}
 .fait{background:var(--bg);padding:clamp(32px,3.6vw,52px) max(5vw,18px)}.fait>div{max-width:1480px;margin:auto}
 .fait dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4.4vw,64px) 5vw}.fait dt{font-size:clamp(23px,2vw,30px);line-height:1.15}.fait dl>div{border-top:1px solid #ffffff1f;padding-top:22px}
 
@@ -94,6 +101,7 @@ footer p{font-size:14px;max-width:80ch}
 </head>
 <body>
 <script>
+try{const t=localStorage.couleur;if(t==='glace'||t==='mono')document.documentElement.dataset.theme=t}catch{}
 // L'ouverture ne se joue qu'en haut de page, et jamais si la personne limite les animations.
 if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.body.className='intro';addEventListener('error',()=>document.body.className='')}
 </script>
@@ -109,8 +117,13 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){docum
 
 <section class="appli" data-etat="lit"><div>
  <h2>Voilà L’Œil</h2>
- <p>Ton texte en haut, la demande prête à envoyer juste en dessous.</p>
- <picture><source media="(max-width:820px)" srcset="appli-p.webp" width="860" height="1854"><img src="appli-g.webp" width="2000" height="1728" loading="lazy" alt="La fenêtre de L’Œil : un texte écrit vite pour un voyage à Lisbonne, la demande claire qu’il en a tirée, et le bouton pour obtenir une réponse vérifiée."></picture>
+ <p>Ton texte en haut, la demande prête à envoyer juste en dessous. Et trois couleurs au choix.</p>
+ <div class="teintes" role="group" aria-label="Couleur de L’Œil">
+  <button type="button" data-t="rouge" aria-pressed="true" style="--c1:#ffb199;--c2:#ff3b2f;--c3:#1c0806">Rouge</button>
+  <button type="button" data-t="glace" aria-pressed="false" style="--c1:#dff6ff;--c2:#38b6f5;--c3:#06141f">Glace</button>
+  <button type="button" data-t="mono" aria-pressed="false" style="--c1:#fff;--c2:#8e8e96;--c3:#131315">Mono</button>
+ </div>
+ <picture><source id="image-p" media="(max-width:820px)" srcset="appli-rouge-p.webp" width="860" height="1854"><img id="image-g" src="appli-rouge-g.webp" width="2000" height="1728" loading="lazy" alt="La fenêtre de L’Œil : un texte écrit vite pour un voyage à Lisbonne, la demande claire qu’il en a tirée, et le bouton pour obtenir une réponse vérifiée."></picture>
 </div></section>
 
 <div class="recit">
@@ -195,13 +208,15 @@ const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:r
 const {sin,cos,exp,hypot,abs,min,max,atan2,floor}=Math,clamp=x=>min(1,max(0,x));
 
 // L'œil de l'application, dessiné en caractères.
-const PAL=['#000','#5f0000','#870000','#af0000','#d70000','#f00','#f00','#ff5f00','#ff8700','#ffaf5f','#ffd787','#ffffaf','#fff'],
+const TEINTES={rouge:['#000','#5f0000','#870000','#af0000','#d70000','#f00','#f00','#ff5f00','#ff8700','#ffaf5f','#ffd787','#ffffaf','#fff'],
+ glace:['#000','#04283f','#063f63','#085a8c','#0b7bbb','#1499e2','#1499e2','#38b6f5','#66ccff','#96deff','#c0edff','#e3f8ff','#fff'],
+ mono:['#000','#2b2b2d','#404042','#59595c','#77777a','#96969a','#96969a','#b0b0b4','#c6c6ca','#d8d8dc','#e8e8ea','#f5f5f6','#fff']},
  GLY=['    ',".,'`",'-:;~','+=/|','vxoa','ZXC%','KHNO','A8WM','W##M','@M@W','@#@8','@@@#','@@@@'],
  C=132,R=34,W=8,H=16,D=1,cv=$('#oeil'),g=cv.getContext('2d');
 cv.width=C*W*D;cv.height=R*H*D;
 const atlas=document.createElement('canvas'),ag=atlas.getContext('2d');atlas.width=52*W*D;atlas.height=H*D;
 ag.scale(D,D);ag.font='600 13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';ag.textAlign='center';ag.textBaseline='middle';
-for(let i=4;i<52;i++){const l=i>>2;if(l>5){ag.fillStyle=PAL[l-5];ag.fillRect(i*W,0,W,H)}ag.fillStyle=PAL[l];ag.fillText(GLY[l][i%4],i*W+W/2,H/2+.5)}
+function teindre(t){const PAL=TEINTES[t];ag.clearRect(0,0,52*W,H);for(let i=4;i<52;i++){const l=i>>2;if(l>5){ag.fillStyle=PAL[l-5];ag.fillRect(i*W,0,W,H)}ag.fillStyle=PAL[l];ag.fillText(GLY[l][i%4],i*W+W/2,H/2+.5)}}
 const cells=[];
 for(let j=0;j<R;j++)for(let i=0;i<C;i++){
  const s=min(C/2.26,R*2/1.17),x=(i+.5-C/2)/s,y=(j+.5-R/2)*2/s+.071*x,a=1-x*x;if(a<=0)continue;
@@ -262,7 +277,16 @@ const fixe=()=>{const [x,y,s,l]=pose();paint(l,s,x,y,.2)};
 const bouge=()=>{if(intro&&scrollY>0)entrer();const avant=etat;suivre();if(still&&avant!==etat)fixe()};
 addEventListener('scroll',bouge,{passive:true});addEventListener('resize',bouge);addEventListener('load',bouge);
 for(const e of ['pointerdown','keydown'])addEventListener(e,entrer,{once:true});
-suivre();if(still)fixe();else{paint(1,0,0,0,.2);requestAnimationFrame(frame)}
+teindre('rouge');suivre();if(still)fixe();else{paint(1,0,0,0,.2);requestAnimationFrame(frame)}
+
+// La couleur choisie change la page, l'œil et l'image. Elle est gardée dans ce navigateur.
+function couleur(t){
+ document.documentElement.dataset.theme=t;teindre(t);
+ $('#image-p').srcset=`appli-${t}-p.webp`;$('#image-g').src=`appli-${t}-g.webp`;
+ $('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg');
+ document.querySelectorAll('.teintes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(still)fixe()}
+document.querySelectorAll('.teintes button').forEach(b=>b.onclick=()=>{couleur(b.dataset.t);try{localStorage.couleur=b.dataset.t}catch{}});
+if(document.documentElement.dataset.theme)couleur(document.documentElement.dataset.theme);
 
 // L'œil se ferme pendant qu'on écrit son adresse.
 const mail=$('#mail'),cache=v=>()=>{secret=v;if(still)fixe()};
