@@ -20,8 +20,7 @@
 html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 #oeil{position:fixed;left:0;top:0;width:1056px;height:544px;transform-origin:0 0;pointer-events:none;z-index:0}
-#oeil.ouvre{transition:transform .9s cubic-bezier(.22,1,.36,1)}
-header,main,footer{position:relative;z-index:1;transition:opacity .6s .25s}.intro :is(header,main,footer){opacity:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1;transition:opacity .5s}.intro :is(header,main,footer){opacity:0;pointer-events:none}
 header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);z-index:2}
 header b{font-size:20px;letter-spacing:-.02em}
 h1,h2{margin:0;font-weight:680;letter-spacing:-.036em;line-height:1.02;text-wrap:balance}
@@ -36,7 +35,7 @@ a{color:inherit}
 .place{aspect-ratio:1056/544}
 
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:76px max(5vw,18px) 6vh}
-.hero .place{width:min(1060px,104vw,calc((76svh - 290px)*1.94));min-width:min(330px,92vw);margin:auto -10vw}
+.hero .place{width:min(440px,74vw,calc((76svh - 290px)*1.6));min-width:min(250px,74vw);margin:auto auto 26px}
 .hero p{margin:24px 0 28px;font-size:clamp(17px,1.6vw,21px)}
 
 .recit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 6vw;padding:0 max(5vw,18px);max-width:1480px;margin:auto}
@@ -197,7 +196,7 @@ const {sin,cos,exp,hypot,abs,min,max,atan2,floor}=Math,clamp=x=>min(1,max(0,x));
 // L'œil de l'application, dessiné en caractères.
 const PAL=['#000','#5f0000','#870000','#af0000','#d70000','#f00','#f00','#ff5f00','#ff8700','#ffaf5f','#ffd787','#ffffaf','#fff'],
  GLY=['    ',".,'`",'-:;~','+=/|','vxoa','ZXC%','KHNO','A8WM','W##M','@M@W','@#@8','@@@#','@@@@'],
- C=132,R=34,W=8,H=16,D=2,cv=$('#oeil'),g=cv.getContext('2d');
+ C=132,R=34,W=8,H=16,D=1,cv=$('#oeil'),g=cv.getContext('2d');
 cv.width=C*W*D;cv.height=R*H*D;
 const atlas=document.createElement('canvas'),ag=atlas.getContext('2d');atlas.width=52*W*D;atlas.height=H*D;
 ag.scale(D,D);ag.font='600 13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';ag.textAlign='center';ag.textBaseline='middle';
@@ -228,18 +227,18 @@ function paint(blink,slit,cx,cy,rad){
 
 // Une seule toile voyage d'un emplacement à l'autre, au rythme du défilement.
 const spots=[...document.querySelectorAll('.place')],scenes=[...document.querySelectorAll('[data-etat]')];
-let etat='libre',secret=false;
+let etat='libre',secret=false,visible=true;
 let intro=document.body.className==='intro';
-// Comme dans l'application : l'œil s'ouvre en grand, regarde autour de lui, puis rejoint sa place.
-function entrer(){if(!intro)return;intro=false;document.body.className='';cv.classList.add('ouvre');suivre();setTimeout(()=>cv.classList.remove('ouvre'),950)}
+// L'œil s'ouvre à sa place, jette un regard, et le texte apparaît.
+function entrer(){if(!intro)return;intro=false;document.body.className=''}
 function suivre(){
- if(intro){const k=min(innerWidth*(innerWidth<=820?1.5:1.04)/1056,innerHeight*1.15/544);cv.style.transform=`translate(${(innerWidth-1056*k)/2}px,${(innerHeight-544*k)/2}px) scale(${k})`;return}
  const vh=innerHeight,r=spots.map(e=>e.getBoundingClientRect());
  const recit=$('.recit').getBoundingClientRect(),petit=innerWidth<=820;
- const entre=(a,z,p)=>({x:a.left+(z.left-a.left)*p,y:a.top+(z.top-a.top)*p,w:a.width+(z.width-a.width)*p});
+ const entre=(a,z,p)=>({x:a.left+(z.left-a.left)*p,y:a.top+(z.top-a.top)*p,w:a.width+(z.width-a.width)*p,h:a.height});
  let b=petit?(recit.top<vh?entre(r[1],r[1],0):entre(r[0],r[0],0)):entre(r[0],r[1],clamp(1-recit.top/vh));
  if(recit.bottom<0)b=entre(r[2],r[2],0);
  cv.style.zIndex=petit&&recit.top<vh&&recit.bottom>0?3:0;
+ visible=b.y<vh&&b.y+b.h>0;
  cv.style.transform=`translate(${b.x}px,${b.y}px) scale(${b.w/1056})`;
  let best=1e9;for(const s of scenes){const q=s.getBoundingClientRect(),d=q.top<=vh/2&&q.bottom>=vh/2?0:min(abs(q.top-vh/2),abs(q.bottom-vh/2));if(d<best){best=d;etat=s.dataset.etat}}}
 // regard x, regard y, fente, paupière
@@ -249,15 +248,15 @@ addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*.5;my=(e.clientY
 let t0=0;
 function pose(){const [x,y,s,l]=ETATS[etat];return [etat==='libre'?mx:x+mx*.25,etat==='libre'?my:y+my*.25,s,secret?1:l]}
 function frame(now){
- requestAnimationFrame(frame);t0||=now;const t=(now-t0)/1000;if(t-last<.032)return;const dt=min(.1,t-last);last=t;
+ requestAnimationFrame(frame);t0||=now;const t=(now-t0)/1000;if(t-last<.04||!visible)return;const dt=min(.1,t-last);last=t;
  let [x,y,s,l]=pose();
- if(intro){x=t<.95?0:t<1.35?-.24:t<1.75?.24:0;y=0}
+ if(intro){x=t<.55?0:-.2;y=0}
  if(etat==='lit')x+=.05*sin(t*2.4);
  const k=1-exp(-dt*(intro?16:8));cx+=(x-cx)*k;cy+=(y-cy)*k;slit+=(s-slit)*k;lid+=(l-lid)*(1-exp(-dt*6));
  if(t>next+.4)next=t+3+Math.random()*5;
  let clin=exp(-(((t-next)/.1)**2));
- if(intro){const o=clamp((t-.2)/.55);clin=max(1-o*o*(3-2*o),exp(-(((t-2.15)/.09)**2)));lid=0}
- paint(max(lid,clin),slit,cx,cy,.197+.012*sin(2*t));if(intro&&t>2.2)entrer()}
+ if(intro){const o=clamp((t-.05)/.45);clin=1-o*o*(3-2*o);lid=0}
+ paint(max(lid,clin),slit,cx,cy,.197+.012*sin(2*t));if(intro&&t>.7)entrer()}
 const fixe=()=>{const [x,y,s,l]=pose();paint(l,s,x,y,.2)};
 const bouge=()=>{if(intro&&scrollY>0)entrer();const avant=etat;suivre();if(still&&avant!==etat)fixe()};
 addEventListener('scroll',bouge,{passive:true});addEventListener('resize',bouge);addEventListener('load',bouge);
