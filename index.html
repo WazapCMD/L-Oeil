@@ -3,345 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L’Œil — Trouve les mots pour parler à ton IA</title>
-<meta name="description" content="Écris ton idée avec tes mots. L’Œil en fait une demande claire à copier dans ChatGPT, Claude ou Gemini. Essaie la démo sans compte.">
-<meta property="og:title" content="L’Œil — Trouve les mots pour parler à ton IA">
-<meta property="og:description" content="Écris ton idée avec tes mots. L’Œil en fait une demande claire à copier dans ChatGPT, Claude ou Gemini. Essaie la démo sans compte.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>L’Œil : contrôle ce que ton IA a construit</title>
+<meta name="description" content="L’Œil ouvre ton site ou ton application, clique, mesure, lit le code et te montre chaque défaut avec sa preuve. En bêta sur Mac.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L’Œil : contrôle ce que ton IA a construit">
+<meta property="og:description" content="Œil Site pour les sites, Œil Appli pour les applications. Chaque défaut est montré avec sa preuve.">
 <meta property="og:image" content="https://wazapcmd.github.io/L-Oeil/apercu.jpg">
+<meta property="og:image:alt" content="Un grand œil dessiné en caractères">
 <meta property="og:url" content="https://wazapcmd.github.io/L-Oeil/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://wazapcmd.github.io/L-Oeil/">
-<meta name="theme-color" content="#0a0708">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M2 23Q23 3 44 23Q23 43 2 23Z' fill='%23ff4a3d'/%3E%3Ccircle cx='23' cy='23' r='8' fill='%230a0708'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:dark;--bg:#0a0708;--card:#171213;--up:#241c1d;--txt:#f8f3f1;--dim:#b0a5a6;--red:#ff4a3d}
-[data-theme=glace]{--bg:#07090c;--card:#11161b;--up:#1b2229;--dim:#a3adb5;--red:#66ccff}[data-theme=mono]{--bg:#080809;--card:#141415;--up:#1f1f21;--dim:#a6a6aa;--red:#e5e5ea}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-#oeil{position:fixed;left:0;top:0;width:1056px;height:544px;transform-origin:0 0;pointer-events:none;z-index:0}
-header,main,footer{position:relative;z-index:1;transition:opacity .5s}.intro :is(header,main,footer){opacity:0;pointer-events:none}
-header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);z-index:2}
-header b{font-size:20px;letter-spacing:-.02em}
-h1,h2{margin:0;font-weight:680;letter-spacing:-.036em;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(40px,min(7.2vw,12.5svh),124px)}h1 span{display:block}
-h2{font-size:clamp(36px,5vw,68px)}
-p{margin:0;color:var(--dim);max-width:52ch;text-wrap:pretty}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--red);color:#140a0a;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s}
-.b:hover{background:color-mix(in srgb,var(--red) 80%,#fff)}
-.b.petit{min-height:44px;padding:0 20px;font-size:15px;background:var(--up);color:var(--txt)}.b.petit:hover{background:color-mix(in srgb,var(--up) 88%,#fff)}
-.place{aspect-ratio:1056/544}
-
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:76px max(5vw,18px) 6vh}
-.hero .place{width:min(440px,74vw,calc((76svh - 290px)*1.6));min-width:min(250px,74vw);margin:auto auto 26px}
-.hero p{margin:24px 0 28px;font-size:clamp(17px,1.6vw,21px)}
-
-.recit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 6vw;padding:0 max(5vw,18px);max-width:1480px;margin:auto}
-.garde{position:sticky;top:0;height:100svh;display:grid;align-items:center}
-.garde .place{width:100%}
-.recit>div:last-child{padding:12svh 0 8svh}.scene{min-height:42svh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 0}
-.scene h2{font-size:clamp(34px,4.2vw,64px)}.scene>p{font-size:clamp(18px,1.55vw,22px)}
-.scene ul{list-style:none;margin:10px 0 0;padding:0;max-width:560px}.scene li{padding:12px 0;border-top:1px solid #ffffff1f;font-size:17px}
-
-.appli{background:var(--bg);padding:20px max(5vw,18px) 40px;text-align:center}.appli p{margin:18px auto clamp(30px,4vw,54px)}
-.appli img{display:block;width:min(680px,100%,calc(74svh*1.157));height:auto;margin:auto;border:1px solid #ffffff26;border-radius:18px}
-/* Le même choix que dans l'application : la page, l'œil et l'image changent ensemble. */
-.teintes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:99px;background:#00000040;box-shadow:inset 0 1px 3px #0006,inset 0 0 0 1px #ffffff14;width:min(300px,100%);margin:0 auto clamp(26px,3vw,40px)}.teintes::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)/3);border-radius:99px;background:color-mix(in srgb,var(--red) 20%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 38%,transparent),inset 0 1px 0 #ffffff33;transform:translateX(calc(var(--i,0)*100%));transition:transform .35s cubic-bezier(.3,1.3,.5,1),background .35s,box-shadow .35s}.teintes button{position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--dim);font:inherit;font-size:15.5px;font-weight:500;border-radius:99px;cursor:pointer;transition:color .2s}.teintes button:hover{color:var(--txt)}.teintes [aria-pressed=true]{color:color-mix(in srgb,var(--red) 55%,#fff);font-weight:600}
-.fait{background:var(--bg);padding:clamp(32px,3.6vw,52px) max(5vw,18px)}.fait>div{max-width:1480px;margin:auto}
-.fait dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4.4vw,64px) 5vw}.fait dt{font-size:clamp(23px,2vw,30px);line-height:1.15}.fait dl>div{border-top:1px solid #ffffff1f;padding-top:22px}
-
-.gestes{background:var(--bg);padding:clamp(32px,3.6vw,52px) max(5vw,18px)}
-.gestes>div{max-width:1480px;margin:auto}
-.gestes p{color:var(--dim)}
-.gestes ol{list-style:none;padding:0;margin:clamp(28px,3.4vw,44px) 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw}
-.touches{display:flex;gap:8px;margin-bottom:18px}
-kbd{display:grid;place-items:center;width:clamp(54px,5vw,72px);aspect-ratio:1;border-radius:20px;background:var(--up);color:var(--red);font:600 clamp(22px,2.2vw,30px) -apple-system,"Segoe UI",system-ui,sans-serif;box-shadow:inset 0 -5px 0 #00000080,inset 0 1px 0 #ffffff38}
-.gestes li b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
-
-.chapeau{margin-top:18px;font-size:clamp(18px,1.6vw,21px)}
-.faq{max-width:1480px;margin:auto;padding:clamp(32px,3.6vw,52px) max(5vw,18px)}
-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw;margin:clamp(30px,4vw,56px) 0 0}
-dt{font-size:22px;font-weight:620;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}dd{margin:0;color:var(--dim);max-width:52ch}
-
-.beta{min-height:76svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px 6vw;padding:50px max(5vw,18px);max-width:1480px;margin:auto}
-.beta h2{margin-bottom:18px}
-form{display:grid;gap:18px;margin-top:30px;max-width:520px}
-label,legend{font-size:15px;color:var(--dim);padding:0}
-input[type=email]{display:block;width:100%;margin-top:8px;min-height:56px;padding:0 20px;border:0;border-radius:18px;background:var(--card);color:var(--txt);font:inherit;box-shadow:inset 0 0 0 1px #ffffff30}
-::placeholder{color:#8f8485}
-fieldset{border:0;margin:0;padding:0}.choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.choix label{position:relative;color:var(--txt);cursor:pointer}
-.choix input{position:absolute;opacity:0;inset:0}
-.choix span{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px #ffffff30}
-.choix input:checked+span{background:var(--txt);color:#1a1213;font-weight:600}
-.choix input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px}
-.piege{position:absolute;left:-9999px}
-#retour{min-height:26px;color:var(--txt)}
-footer{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;padding:26px max(5vw,18px) 34px;border-top:1px solid #ffffff14;font-size:14px;color:var(--dim)}
-footer p{font-size:14px;max-width:80ch}
-
-@media(max-width:820px){
- .recit,.beta{display:block}
- .garde{height:auto;top:0;padding:10px 0 14px;z-index:2;background:linear-gradient(var(--bg) 82%,transparent)}
- .garde .place{width:min(230px,58vw);margin:auto}
- .recit>div:last-child{padding:0 0 30px}.scene{min-height:0;justify-content:flex-start;padding:18px 0 34px}
- .appli img{width:min(330px,100%)}.scene ul{display:none}
- .gestes ol,dl,.fait dl{grid-template-columns:minmax(0,1fr)}
- .beta .place{width:min(420px,88vw);margin:0 auto 26px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.guide{color:var(--txt);text-align:left;font-size:16px;line-height:1.5}
-.guide small{color:color-mix(in srgb,var(--red) 60%,white);font-size:13px;font-weight:600;letter-spacing:.04em}
-.guide h3{margin:12px 0 8px;font-size:clamp(23px,4vw,31px);line-height:1.14;letter-spacing:-.03em;outline:none}
-.guide p{color:var(--dim);margin:0 0 20px;font-size:16px}
-.guide .extrait{background:#ffffff09;border-left:2px solid var(--red);padding:16px 18px;border-radius:0 14px 14px 0;user-select:text;-webkit-user-select:text}
-.demoActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px}
-.demoActions button,.optionDemo,.retourDemo{font:inherit;font-weight:550;font-size:15px;min-height:44px;padding:10px 16px;cursor:pointer;border:0;border-radius:30px}
-.optionDemo{background:var(--up);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff25}
-.retourDemo{color:var(--dim);background:transparent}
-.optionDemo:hover,.retourDemo:hover{color:var(--txt);background:#ffffff1a}
-
-.decouverte{scroll-margin-top:72px;margin:auto;max-width:1220px;padding:clamp(60px,10vw,130px) max(5vw,18px);display:grid;grid-template-columns:0.85fr 1.15fr;align-items:center;gap:6vw}
-.decouverte h2{margin-bottom:20px}.guide{border-radius:26px;background:linear-gradient(145deg,var(--up),var(--card));border:1px solid #ffffff20;padding:clamp(20px,3vw,36px);box-shadow:0 20px 70px #0004}
-@media(max-width:820px){.decouverte{grid-template-columns:1fr;gap:24px}.hero h1{font-size:clamp(31px,8.6vw,58px)}}
-</style>
+<link rel="alternate" hreflang="fr" href="https://wazapcmd.github.io/L-Oeil/">
+<link rel="alternate" hreflang="en" href="https://wazapcmd.github.io/L-Oeil/en/">
+<link rel="alternate" hreflang="x-default" href="https://wazapcmd.github.io/L-Oeil/en/">
+<meta name="theme-color" content="#080809">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="oeil.js"></script>
+<script src="scene.js" defer></script>
+<script src="site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "L’Œil", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "softwareVersion": "17.0.0", "url": "https://wazapcmd.github.io/L-Oeil/", "description": "Contrôle les sites et les applications construits avec une IA, avec des preuves."}</script>
 </head>
 <body>
-<script>
-try{const t=localStorage.couleur;if(t==='glace'||t==='mono')document.documentElement.dataset.theme=t}catch{}
-// L'ouverture ne se joue qu'en haut de page, et jamais si la personne limite les animations.
-if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.body.className='intro';addEventListener('error',()=>document.body.className='')}
-</script>
-<canvas id="oeil" aria-hidden="true"></canvas>
-<header><b>L’Œil</b><a class="b petit" href="#beta">Rejoindre la bêta</a></header>
-<main>
-<section class="hero" data-etat="libre">
- <div class="place"></div>
- <h1><span>Comment le dire</span> <span>à ton IA ?</span></h1>
- <p>Écris ton idée avec tes mots. L’Œil te pose quelques questions et prépare un message clair à copier dans ChatGPT, Claude ou Gemini.</p>
- <a class="b" href="#demo">Essayer un exemple ↓</a>
-</section>
-<section class="decouverte" id="demo" data-etat="lit" aria-label="Démo interactive">
- <div><h2>Essaie sans compte</h2><p>Un entretien à préparer ? Voici comment L’Œil peut t’aider. Cet exemple fonctionne sans envoyer de données à une IA.</p></div>
- <div class="guide" aria-live="polite"></div>
-</section>
-<section class="appli" data-etat="lit"><div>
- <h2>Dans l’application</h2>
- <p>Voici un autre exemple pour organiser un voyage. Choisis la couleur qui te plaît.</p>
- <div class="teintes" role="group" aria-label="Couleur de L’Œil">
-  <button type="button" data-t="rouge" aria-pressed="true">Rouge</button>
-  <button type="button" data-t="glace" aria-pressed="false">Glace</button>
-  <button type="button" data-t="mono" aria-pressed="false">Mono</button>
- </div>
- <picture><source id="image-p" media="(max-width:820px)" srcset="appli-rouge-p.webp" width="860" height="1854"><img id="image-g" src="appli-rouge-g.webp" width="2000" height="1728" loading="lazy" alt="La fenêtre de L’Œil : un texte écrit vite pour un voyage à Lisbonne, la demande claire qu’il en a tirée, et le bouton pour obtenir une réponse vérifiée."></picture>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="ouverture" aria-hidden="true"></canvas>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header><a class="marque" href="#haut"><canvas aria-hidden="true"></canvas>L’Œil</a>
+<nav aria-label="Principal"><a class="large" href="#site">Œil Site</a><a class="large" href="#appli">Œil Appli</a>
+<button type="button" id="theme" class="rond" aria-label="Passer en mode clair" title="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
+<a class="rond" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a><a class="b" href="#beta">Essayer<span class="large"> la bêta</span></a></nav></header>
+
+<main id="contenu">
+<section class="plongee" id="haut"><div class="ecran">
+ <div class="scene"></div>
+ <div class="titre"><h1>L’Œil contrôle ce que ton IA a construit.</h1>
+ <p><a href="#site">Œil Site<span>Contrôle un site web</span></a><a href="#appli">Œil Appli<span>Contrôle une application et son code</span></a></p></div>
+ <div class="fond" aria-hidden="true"><div><img class="nuit" src="img/affichage-sombre.webp" width="1464" height="1240" alt=""><img class="clair" src="img/affichage-clair.webp" width="1464" height="1240" alt=""></div><div><img class="nuit" src="img/rapport-sombre.webp" width="2400" height="1500" alt=""><img class="clair" src="img/rapport-clair.webp" width="2400" height="1500" alt=""></div><div><img class="nuit" src="img/faille-sombre.webp" width="1464" height="960" alt=""><img class="clair" src="img/faille-clair.webp" width="1464" height="960" alt=""></div></div>
+ <div class="dedans"><p>Il ouvre ton projet, clique partout, mesure et lit le code. Chaque défaut arrive avec sa capture, son chiffre ou sa ligne de code.</p>
+ <p>Il écrit ensuite la demande à coller dans ton IA pour le corriger, puis il vérifie que c’est réparé.</p></div>
 </div></section>
 
-<div class="recit">
- <div class="garde"><div class="place"></div></div>
- <div>
-  <section class="scene" data-etat="lit">
-   <h2>Tu pars d’une idée</h2>
-   <p>« Je veux partir à Lisbonne. » L’Œil peut te demander quand tu pars, avec qui et combien tu veux dépenser. Tu réponds seulement si c’est utile.</p>
-  </section>
-  <section class="scene" data-etat="retient">
-   <h2>Tu copies le message</h2>
-   <p>« Prépare un week-end à Lisbonne pour deux en mai. Prévois 300 € sur place, avec un programme par jour et le prix de chaque visite. »</p>
-  </section>
-  <section class="scene" data-etat="surveille">
-   <h2>Il manque les prix ?</h2>
-   <p>Colle la réponse dans le Copilote. Il la compare à ta demande et prépare la suite, par exemple « Garde ce programme et ajoute le prix de chaque visite. »</p>
-  </section>
- </div>
-</div>
-
-<section class="fait" data-etat="lit"><div>
- <h2>Et pour la suite ?</h2>
- <dl><div><dt>Corriger un texte</dt><dd>Colle un mail ou dépose un devoir. L’Œil repère des fautes et vérifie des faits. Pour un fichier Word, choisis les corrections et garde l’original.</dd></div><div><dt>Reprendre ailleurs</dt><dd>Une discussion trop longue ? Garde les passages utiles et colle-les dans une nouvelle conversation, même avec une autre IA.</dd></div><div><dt>Éviter de te répéter</dt><dd>Si tu préfères les réponses courtes, tu peux le préciser une fois dans « Mon contexte ». Tu décides de ce que L’Œil garde.</dd></div></dl>
-</div></section>
-
-<section class="gestes" data-etat="lit"><div>
- <h2>Le mode invisible sur Mac</h2>
- <p class="chapeau">Reste dans ton application. Une petite bulle s’ouvre près du texte sélectionné ou du pointeur.</p>
- <ol>
-  <li><div class="touches"><kbd>Aa</kbd></div><b>Sélectionne</b><p>Ton brouillon, ou le texte à corriger.</p></li>
-  <li><div class="touches"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>U</kbd></div><b>Appelle L’Œil</b><p>Améliore, raccourcis, corrige ou précise ton texte.</p></li>
-  <li><div class="touches"><kbd>⌘</kbd><kbd>↵</kbd></div><b>Relis et valide</b><p>Vérifie les noms et les chiffres signalés, puis remplace ou copie le texte.</p></li>
- </ol>
- <p>Sur Mac, ouvre « Mode invisible » et clique sur « Tester avec une phrase ». Tu peux aussi y choisir une combinaison à maintenir pour dicter dans un champ de texte. Le module vocal est à ajouter. Après un remplacement compatible, tu as dix secondes pour cliquer sur « Annuler ». Laisse le curseur en place. Activer la bulle désactive l’Autopilote. Pour remplacer ta sélection, autorise L’Œil dans Accessibilité. Sans cet accès, copie ton texte avec ⌘C, appuie sur ⌘⇧U puis copie le résultat et colle-le toi-même. Sur Windows, copie ton texte avant d’appeler L’Œil, puis colle le résultat. Sur Linux, tout se fait dans sa fenêtre.</p>
-</div></section>
-
-<section class="faq" data-etat="invite">
- <h2>Questions fréquentes</h2>
- <dl>
-  <div><dt>C’est quoi, un prompt ?</dt><dd>Le message que tu envoies à ton IA. Plus il est clair, meilleure est la réponse.</dd></div>
-  <div><dt>Ça économise vraiment des jetons ?</dt><dd>Ton IA compte le texte en petits morceaux appelés jetons. Une demande précise peut éviter des échanges inutiles. La préparer consomme aussi des jetons. Pour une question simple, demande directement à ton IA.</dd></div>
-  <div><dt>Ça remplace ChatGPT ?</dt><dd>Non. L’Œil prépare la demande et contrôle les textes, ton IA fait le travail.</dd></div>
-  <div><dt>Comment éviter un malentendu ?</dt><dd>Dans « + », choisis « Avant l’envoi ». L’Œil te montre une réponse possible et trois façons de poser ta question. La première comparaison se fait sur ton appareil.</dd></div>
-  <div><dt>Et si mon projet prend plusieurs jours ?</dt><dd>Dans le menu, ouvre « Mode Mission ». Indique ton objectif et ajuste les étapes. Après chaque réponse, note ce que tu valides. L’Œil le reprendra dans la demande suivante.</dd></div>
-  <div><dt>Je peux utiliser L’Œil dans mon navigateur ?</dt><dd>Deux extensions de test sont disponibles pour Chrome et Firefox. Sélectionne ton texte, ouvre l’extension et clique sur « Sur la page ». Sur les pages compatibles, la bulle propose quatre actions locales. Si elle signale un changement de nom ou de chiffre, relis le texte avant de confirmer par un second clic. Tu gardes la main sur l’envoi.</dd></div>
-  <div><dt>Je peux continuer dans une autre IA ?</dt><dd>Oui. Dans « Mes projets », garde les décisions importantes. Choisis « Reprendre dans une autre IA », indique ce que tu veux faire et relis le résumé avant de le copier.</dd></div>
-  <div><dt>Comment voir ce qui part vers mon IA ?</dt><dd>Dans « + », ouvre « Bouclier confidentiel ». Relis le texte et la consigne de cette réécriture. Ajoute le contexte si tu le souhaites et retire les informations sensibles avant de valider.</dd></div>
-  <div><dt>Comment vérifier que l’IA a tout respecté ?</dt><dd>Dans « + », ouvre « Contrat de réponse ». Colle ta demande et la réponse. L’Œil contrôle les longueurs, les liens et certains formats sur ton appareil. Tu relis le sens et les faits.</dd></div>
-  <div><dt>Il peut garder ma façon d’écrire ?</dt><dd>Dans « Mon empreinte », colle un exemple. L’Œil propose tes préférences de style et tu les ajustes avant de les enregistrer. Tu peux tout effacer.</dd></div>
-  <div><dt>Qui lit mes textes ?</dt><dd>Avec ChatGPT ou Claude, les textes à traiter sont envoyés au service choisi. Retire les informations sensibles. Le mode privé utilise un modèle installé sur ton ordinateur. Sur Mac, la lecture du texte d’une capture se fait sur ton appareil. Si tu choisis l’analyse visuelle avec ChatGPT, OpenAI reçoit l’image entière.</dd></div>
-  <div><dt>Il a toujours raison ?</dt><dd>Non, et il te le dit : ce qu’il n’a pas pu confirmer est marqué « à vérifier ». Tu choisis chaque correction dans tes fichiers Word, et tu gardes le dernier mot.</dd></div>
-  <div><dt>De quoi j’ai besoin ?</dt><dd>La version 13.0 est disponible en bêta sur Mac et Linux. Sur Windows, la version 7.2 propose moins de fonctions. Tu peux connecter ChatGPT ou Claude, ou choisir le mode privé.</dd></div>
+<section id="site">
+ <h2>Œil Site</h2>
+ <p class="chapeau">Colle une adresse. Il visite les pages dans Chrome, puis compare dans le moteur de Safari, sur ordinateur et sur téléphone.</p>
+ <dl class="regard">
+  <div><div><dt>Marche</dt><dd>Il suit les liens et les redirections, appuie sur les boutons et repère ceux qui ne font rien. Il ne touche ni aux achats ni aux envois.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/marche-tel-sombre.webp" width="756" height="734"><img src="img/marche-sombre.webp" width="1464" height="644" loading="lazy" alt="Capture de L’Œil : un lien cassé, avec l’adresse qui répond 404"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/marche-tel-clair.webp" width="756" height="734"><img src="img/marche-clair.webp" width="1464" height="644" loading="lazy" alt="Capture de L’Œil : un lien cassé, avec l’adresse qui répond 404"></picture></figure></div>
+  <div><div><dt>Affichage</dt><dd>Textes coupés, superposés, trop pâles ou trop petits. Le défaut est encadré sur la capture.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/affichage-tel-sombre.webp" width="756" height="1120"><img src="img/affichage-sombre.webp" width="1464" height="1240" loading="lazy" alt="Capture de L’Œil : le titre coupé est encadré en rouge sur l’image du téléphone"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/affichage-tel-clair.webp" width="756" height="1120"><img src="img/affichage-clair.webp" width="1464" height="1240" loading="lazy" alt="Capture de L’Œil : le titre coupé est encadré en rouge sur l’image du téléphone"></picture></figure></div>
+  <div><div><dt>Vitesse</dt><dd>Il simule un téléphone lent en 4G, puis chronomètre l’affichage et la fluidité du défilement.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/vitesse-tel-sombre.webp" width="756" height="1120"><img src="img/vitesse-sombre.webp" width="1464" height="940" loading="lazy" alt="Capture de L’Œil : tableau des mesures, contenu principal affiché en 9,3 secondes"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/vitesse-tel-clair.webp" width="756" height="1120"><img src="img/vitesse-clair.webp" width="1464" height="940" loading="lazy" alt="Capture de L’Œil : tableau des mesures, contenu principal affiché en 9,3 secondes"></picture></figure></div>
+  <div><div><dt>Sécurité</dt><dd>Clés visibles, cookies mal protégés, composants avec une faille connue. Si le site est à toi, il cherche aussi les fichiers privés et les bases laissées ouvertes.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/securite-tel-sombre.webp" width="756" height="732"><img src="img/securite-sombre.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : le fichier privé .env est accessible à tous"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/securite-tel-clair.webp" width="756" height="732"><img src="img/securite-clair.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : le fichier privé .env est accessible à tous"></picture></figure></div>
+  <div><div><dt>RGPD</dt><dd>Il regarde ce qui part avant ton accord, puis il clique sur « Refuser » pour voir si le refus est respecté.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/rgpd-tel-sombre.webp" width="756" height="778"><img src="img/rgpd-sombre.webp" width="1464" height="688" loading="lazy" alt="Capture de L’Œil : un cookie de suivi est encore posé après le refus"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/rgpd-tel-clair.webp" width="756" height="778"><img src="img/rgpd-clair.webp" width="1464" height="688" loading="lazy" alt="Capture de L’Œil : un cookie de suivi est encore posé après le refus"></picture></figure></div>
+  <div><div><dt>Google</dt><dd>Titres, descriptions, plan du site, aperçu quand on partage le lien.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/google-tel-sombre.webp" width="756" height="778"><img src="img/google-sombre.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : aperçu de partage incomplet"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/google-tel-clair.webp" width="756" height="778"><img src="img/google-clair.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : aperçu de partage incomplet"></picture></figure></div>
  </dl>
+ <p class="note">Ces captures viennent de l’application. Le site de poterie est un site d’essai, abîmé exprès, puis contrôlé pour de vrai.</p>
 </section>
 
-<section class="beta" id="beta" data-etat="invite">
- <div class="place"></div>
- <div>
-  <h2>Envie de tester L’Œil ?</h2>
-  <p>Laisse ton adresse pour recevoir une invitation quand une place se libère.</p>
+<section id="appli">
+ <h2>Œil Appli</h2>
+ <p class="chapeau">Donne-lui une application Mac, le dossier de son code, ou les deux. Le code peut aussi être celui d’un site.</p>
+ <div class="ligne"><div><h3>Il suit ce que tape le visiteur</h3><p>Ici, le numéro de facture arrive tel quel dans la base. Quelqu’un peut y glisser une commande et lire les factures des autres. L’Œil te donne la ligne et la correction.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/faille-tel-sombre.webp" width="756" height="1052"><img src="img/faille-sombre.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/faille-tel-clair.webp" width="756" height="962"><img src="img/faille-clair.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture></figure></div>
+ <div class="ligne"><div><h3>Dans le code</h3><p>Pages d’administration sans contrôle, prix envoyé par le navigateur, mots de passe oubliés, IBAN ou numéros de sécurité sociale rangés dans le projet, fonctions vides, paquets inventés par l’IA.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/donnees-tel-sombre.webp" width="756" height="850"><img src="img/donnees-sombre.webp" width="1464" height="716" loading="lazy" alt="Capture de L’Œil : un IBAN trouvé dans le fichier clients.csv"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/donnees-tel-clair.webp" width="756" height="850"><img src="img/donnees-clair.webp" width="1464" height="716" loading="lazy" alt="Capture de L’Œil : un IBAN trouvé dans le fichier clients.csv"></picture></figure></div>
+ <div class="ligne"><div><h3>En marche</h3><p>Si tu l’autorises, il lance les tests du projet sur une copie. Il ouvre aussi l’appli et mesure son démarrage, sa mémoire et ce qu’elle consomme quand tu n’y touches pas.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/mesures-tel-sombre.webp" width="756" height="1120"><img src="img/mesures-sombre.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/mesures-tel-clair.webp" width="756" height="1120"><img src="img/mesures-clair.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture></figure></div>
+</section>
+
+<section id="style">
+ <h2>Est-ce que ça fait trop IA ?</h2>
+ <p class="chapeau">Coche ce que tu vois sur ton site. L’Œil cherche 31 indices de ce genre ; en voici dix, avec leurs vrais points.</p>
+ <div class="test">
+  <fieldset id="indices"><legend class="cache">Indices visibles sur ton site</legend></fieldset>
+  <div class="verdict"><canvas data-oeil aria-hidden="true"></canvas><p role="status"><strong id="points">0</strong><span id="avis">Coche un premier indice.</span></p></div>
+ </div>
+ <p class="note">Le total mesure une ressemblance avec les pages que les IA produisent par défaut. Il ne prouve pas qu’une IA a fait le site.</p>
+</section>
+
+<section id="preuve">
+ <h2>Il s’est contrôlé lui-même.</h2>
+ <p class="chapeau">Le 28 décembre 2026, L’Œil 17 a donné 8,2 sur 10 à sa propre application. Il lui reproche surtout de ne pas être validée par Apple et d’avoir des fonctions trop compliquées.</p>
+ <figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/rapport-tel-sombre.webp" width="780" height="1240"><img src="img/rapport-sombre.webp" width="2400" height="1500" loading="lazy" alt="Rapport de L’Œil sur sa propre application : la note de 8,2 sur 10, les notes par domaine et les premiers défauts."></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/rapport-tel-clair.webp" width="780" height="1240"><img src="img/rapport-clair.webp" width="2400" height="1500" loading="lazy" alt="Rapport de L’Œil sur sa propre application : la note de 8,2 sur 10, les notes par domaine et les premiers défauts."></picture></figure>
+ <div class="deux">
+  <div><h3>Prouvé, probable ou avis</h3><p>Un défaut mesuré est marqué « prouvé ». Une forme suspecte dans le code est « probable ». Le goût reste un avis, séparé du reste.</p></div>
+  <div><h3>Ce qu’il ne peut pas promettre</h3><p>Il peut rater une faille ou se tromper. Il ne remplace ni un test d’intrusion ni un juriste, et la partie loi repère seulement les oublis courants.</p></div>
+ </div>
+</section>
+
+<section id="beta">
+ <div class="deux">
+  <div><canvas data-oeil aria-hidden="true"></canvas><h2>Essayer la bêta</h2><p class="chapeau">L’Œil 17 fonctionne sur les Mac à puce Apple (M1 et suivants). Laisse ton adresse pour recevoir une invitation. Pour les autres ordinateurs, on t’écrira si une version sort.</p></div>
   <form id="inscription">
-   <label for="mail">Ton adresse mail<input type="email" id="mail" name="mail" required autocomplete="email" placeholder="prenom@exemple.fr"></label>
+   <label for="mail">Ton adresse mail</label><input type="email" id="mail" name="mail" required autocomplete="email" placeholder="prenom@exemple.fr">
    <fieldset><legend>Ton ordinateur</legend><div class="choix">
-    <label><input type="radio" id="sys-mac" name="systeme" value="Mac" required><span>Mac</span></label>
-    <label><input type="radio" id="sys-win" name="systeme" value="Windows"><span>Windows</span></label>
-    <label><input type="radio" id="sys-lin" name="systeme" value="Linux"><span>Linux</span></label></div></fieldset>
+    <label><input type="radio" name="systeme" value="Mac" required><span>Mac</span></label>
+    <label><input type="radio" name="systeme" value="Windows"><span>Windows</span></label>
+    <label><input type="radio" name="systeme" value="Linux"><span>Linux</span></label></div></fieldset>
    <label class="piege" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
-   <button class="b">S’inscrire à la bêta</button>
-   <p id="retour" role="status">Ton adresse est gardée dans un Google Form et sert seulement à t’écrire pour la bêta. Pour être retiré, réponds à l’un de nos mails.</p>
+   <button class="b">M’inscrire</button>
+   <p class="note">Ton adresse sert seulement à t’écrire pour la bêta. <a href="#confidentialite">Confidentialité et données</a></p>
+   <p id="retour" role="status"></p>
   </form>
  </div>
 </section>
 </main>
-<footer><p>L’Œil prépare et corrige, ton IA fait le reste. Il peut se tromper, garde l’œil ouvert.</p><p>Projet indépendant, sans lien avec OpenAI, Anthropic ou Google.</p></footer>
 
-<script>
-{
-function exempleGuide(zone,fin){
- const el=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
- const action=(titre,fn,cls)=>{const b=el('button',titre,cls);b.type='button';b.onclick=fn;return b};
- const brouillon='Aide-moi à préparer mon entretien.';
- const choix=['Un stage','Un premier emploi','Une alternance'];
- const sujets=['un stage','mon premier emploi','une alternance'];
- let poste=0;
- function step(i){
-  const titre=el('h3',['Tout commence par une idée','Quel entretien prépares-tu ?','Voilà le message à envoyer'][i]);
-  titre.tabIndex=-1;
-  const row=el('div','','demoActions'),texte='Je prépare un entretien pour '+sujets[poste]+'. Joue le rôle du recruteur. Pose-moi cinq questions, une à la fois. Après chaque réponse, dis-moi ce qui est convaincant et donne-moi un conseil précis pour progresser.';
-  const explication=['Écris ce que tu as en tête, même en quelques mots.','L’Œil te pose une question pour préciser ta demande. Choisis une réponse.','Copie ce message dans ChatGPT, Claude ou Gemini. C’est ce qu’on appelle un prompt.'][i];
-  const bloc=el('div',i===2?texte:brouillon,'extrait');
-  zone.replaceChildren(el('small','Exemple guidé  ·  '+(i+1)+' / 3'),titre,el('p',explication),bloc,row);
-  if(!i)row.append(action('Préciser mon idée',()=>step(1),'b main'));
-  if(i===1)choix.forEach((nom,k)=>row.append(action(nom,()=>{poste=k;step(2)},'optionDemo')));
-  if(i===2){
-   row.append(action('Copier le message',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(texte);b.textContent='Copié ✓'}catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(bloc);sel.removeAllRanges();sel.addRange(r);b.textContent='Texte sélectionné, copie-le'}},'b main'));
-   if(fin)row.append(action('À mon tour',fin,'optionDemo'));
-  }
-  if(i)row.append(action(i===2?'Recommencer':'Retour',()=>step(0),'retourDemo'));
-  if(zone.isConnected&&zone.contains(document.activeElement)===false&&i)titre.focus({preventScroll:true});
- }
- step(0)
-}
-
-exempleGuide(document.querySelector('.guide'));
-// Les inscriptions arrivent dans un Google Form : adresse, puis numéro de chaque question.
-const INSCRIPTION='https://docs.google.com/forms/d/e/1FAIpQLSdW0UiiobwPjwaXTYyNcfHAU472WQzFkWZdAj0_THjevdXyuA/formResponse',
- CHAMPS={mail:'entry.1566161204',systeme:'entry.104034888'};
-
-const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const {sin,cos,exp,hypot,abs,min,max,atan2,floor}=Math,clamp=x=>min(1,max(0,x));
-
-// L'œil de l'application, dessiné en caractères.
-const TEINTES={rouge:['#000','#5f0000','#870000','#af0000','#d70000','#f00','#f00','#ff5f00','#ff8700','#ffaf5f','#ffd787','#ffffaf','#fff'],
- glace:['#000','#04283f','#063f63','#085a8c','#0b7bbb','#1499e2','#1499e2','#38b6f5','#66ccff','#96deff','#c0edff','#e3f8ff','#fff'],
- mono:['#000','#2b2b2d','#404042','#59595c','#77777a','#96969a','#96969a','#b0b0b4','#c6c6ca','#d8d8dc','#e8e8ea','#f5f5f6','#fff']},
- GLY=['    ',".,'`",'-:;~','+=/|','vxoa','ZXC%','KHNO','A8WM','W##M','@M@W','@#@8','@@@#','@@@@'],
- C=132,R=34,W=8,H=16,D=1,cv=$('#oeil'),g=cv.getContext('2d');
-cv.width=C*W*D;cv.height=R*H*D;
-const atlas=document.createElement('canvas'),ag=atlas.getContext('2d');atlas.width=52*W*D;atlas.height=H*D;
-ag.scale(D,D);ag.font='600 13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';ag.textAlign='center';ag.textBaseline='middle';
-function teindre(t){const PAL=TEINTES[t];ag.clearRect(0,0,52*W,H);for(let i=4;i<52;i++){const l=i>>2;if(l>5){ag.fillStyle=PAL[l-5];ag.fillRect(i*W,0,W,H)}ag.fillStyle=PAL[l];ag.fillText(GLY[l][i%4],i*W+W/2,H/2+.5)}}
-const cells=[];
-for(let j=0;j<R;j++)for(let i=0;i<C;i++){
- const s=min(C/2.26,R*2/1.17),x=(i+.5-C/2)/s,y=(j+.5-R/2)*2/s+.071*x,a=1-x*x;if(a<=0)continue;
- const n=(((i*314159+j*27183+i*j*139)^((i+j)*997))%997)/997,vein=abs(sin(y*21+sin(11*x)*1.75+sin(23*x)*.48+3*x));
- cells.push([i,j,x,y,a,n,hypot(x+.085,(y+.085)*1.05)<.034?12:0,3.1*exp(-34*((x+.1)**2+(y+.1)**2)),1.6+2.6*abs(x)-1.4*max(0,1-vein*4)])}
-function paint(blink,slit,cx,cy,rad){
- g.clearRect(0,0,cv.width,cv.height);
- const rx=rad*(1-slit)+.049*slit,ry=rad+.08*slit;
- for(const [i,j,x,y,a,n,gl,halo,scl] of cells){
-  const top=(-.352+.426*blink)*a,bot=(.303-.229*blink)*a;let v=0;
-  if(top<y&&y<bot){
-   const u=x-cx,z=y-cy,r=hypot(u,z),d=hypot(u/rx,z/ry);
-   if(d<1)v=max(0,halo*.47-1.1);
-   else if(r<.46){
-    const th=atan2(z,u),an=th+.038*sin(12*th+6*r)+.015*sin(34*th-8*r),ring=.276+.015*sin(17*an)+.008*cos(29*th);
-    v=4.2+(sin(38*an)+.8*sin(71*an+9*r)+.55*cos(117*an-3*r))*.91+n*.9+1.45*cos(24*an+4*r)+2.1*exp(-(((r-ring)/.022)**2))+1.2*sin(52*r+sin(9*th));
-    if(r>.414)v*=.7;if(d<1.12)v+=1.8;v+=2.6*exp(-(((d-1.25)/.3)**2))-.5;v=v*min(1,(.46-r)*19)+halo*.51}
-   else v=scl*.88+n;
-   v*=min(1,a*2.7,(y-top)*14,(bot-y)*32);
-   if(bot-y<.024&&a>.25)v=max(v,4+4*n);
-   v=max(v,gl)}
-  else{v=max(5.1-abs(y-top+.126*a)*55/a,4.6-abs(y-bot-.055*a)*49/a,2.4-abs(y-bot-.171*a)*24/a);v=(v+n*1.95-1)*min(1,a*2)}
-  const l=max(0,min(12,floor(v)));if(l)g.drawImage(atlas,(l*4+floor(n*4))*W*D,0,W*D,H*D,i*W*D,j*H*D,W*D,H*D)}}
-
-// Une seule toile voyage d'un emplacement à l'autre, au rythme du défilement.
-const spots=[...document.querySelectorAll('.place')],scenes=[...document.querySelectorAll('[data-etat]')];
-let etat='libre',secret=false,visible=true;
-let intro=document.body.className==='intro';
-// L'œil s'ouvre à sa place, jette un regard, et le texte apparaît.
-function entrer(){if(!intro)return;intro=false;document.body.className=''}
-function suivre(){
- const vh=innerHeight,r=spots.map(e=>e.getBoundingClientRect());
- const recit=$('.recit').getBoundingClientRect(),petit=innerWidth<=820;
- const entre=(a,z,p)=>({x:a.left+(z.left-a.left)*p,y:a.top+(z.top-a.top)*p,w:a.width+(z.width-a.width)*p,h:a.height});
- let b=recit.top<vh?entre(r[1],r[1],0):entre(r[0],r[0],0);
- if(recit.bottom<0)b=entre(r[2],r[2],0);
- cv.style.zIndex=petit&&recit.top<vh&&recit.bottom>0?3:0;
- visible=b.y<vh&&b.y+b.h>0;
- cv.style.transform=`translate(${b.x}px,${b.y}px) scale(${b.w/1056})`;
- let best=1e9;for(const s of scenes){const q=s.getBoundingClientRect(),d=q.top<=vh/2&&q.bottom>=vh/2?0:min(abs(q.top-vh/2),abs(q.bottom-vh/2));if(d<best){best=d;etat=s.dataset.etat}}}
-// regard x, regard y, fente, paupière
-const ETATS={libre:[0,0,0,0],lit:[.2,.05,0,0],retient:[.14,-.1,0,.12],surveille:[.22,.06,.35,0],ferme:[0,0,0,1],invite:[.2,.03,0,0]};
-let mx=0,my=0,cx=0,cy=0,slit=0,lid=1,last=0,next=5;
-addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*.5;my=(e.clientY/innerHeight-.5)*.24},{passive:true});
-let t0=0;
-function pose(){const [x,y,s,l]=ETATS[etat];return [etat==='libre'?mx:x+mx*.25,etat==='libre'?my:y+my*.25,s,secret?1:l]}
-function frame(now){
- requestAnimationFrame(frame);t0||=now;const t=(now-t0)/1000;if(t-last<.04||!visible)return;const dt=min(.1,t-last);last=t;
- let [x,y,s,l]=pose();
- if(intro){x=t<.55?0:-.2;y=0}
- if(etat==='lit')x+=.05*sin(t*2.4);
- const k=1-exp(-dt*(intro?16:8));cx+=(x-cx)*k;cy+=(y-cy)*k;slit+=(s-slit)*k;lid+=(l-lid)*(1-exp(-dt*6));
- if(t>next+.4)next=t+3+Math.random()*5;
- let clin=exp(-(((t-next)/.1)**2));
- if(intro){const o=clamp((t-.05)/.45);clin=1-o*o*(3-2*o);lid=0}
- paint(max(lid,clin),slit,cx,cy,.197+.012*sin(2*t));if(intro&&t>.7)entrer()}
-const fixe=()=>{const [x,y,s,l]=pose();paint(l,s,x,y,.2)};
-const bouge=()=>{if(intro&&scrollY>0)entrer();const avant=etat;suivre();if(still&&avant!==etat)fixe()};
-addEventListener('scroll',bouge,{passive:true});addEventListener('resize',bouge);addEventListener('load',bouge);
-for(const e of ['pointerdown','keydown'])addEventListener(e,entrer,{once:true});
-teindre('rouge');suivre();if(still)fixe();else{paint(1,0,0,0,.2);requestAnimationFrame(frame)}
-
-// La couleur choisie change la page, l'œil et l'image. Elle est gardée dans ce navigateur.
-function couleur(t){
- document.documentElement.dataset.theme=t;teindre(t);
- $('#image-p').srcset=`appli-${t}-p.webp`;$('#image-g').src=`appli-${t}-g.webp`;
- $('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg');
- $('.teintes').style.setProperty('--i',Object.keys(TEINTES).indexOf(t));document.querySelectorAll('.teintes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(still)fixe()}
-document.querySelectorAll('.teintes button').forEach(b=>b.onclick=()=>{couleur(b.dataset.t);try{localStorage.couleur=b.dataset.t}catch{}});
-if(document.documentElement.dataset.theme)couleur(document.documentElement.dataset.theme);
-
-// L'œil se ferme pendant qu'on écrit son adresse.
-const mail=$('#mail'),cache=v=>()=>{secret=v;if(still)fixe()};
-mail.addEventListener('focus',cache(true));mail.addEventListener('blur',cache(false));
-
-const f=$('#inscription'),dit=$('#retour');
-f.addEventListener('submit',async e=>{
- e.preventDefault();const d=new FormData(f);if(d.get('site'))return;
- const envoi=new URLSearchParams(Object.entries(CHAMPS).map(([k,q])=>[q,d.get(k)]));
- const b=f.querySelector('button');b.disabled=true;dit.textContent='J’envoie ton inscription…';
- // Google ne laisse pas lire sa réponse : on sait seulement que l'envoi est parti.
- try{await fetch(INSCRIPTION,{method:'POST',mode:'no-cors',body:envoi,referrerPolicy:'no-referrer'});f.reset();dit.textContent='Ton inscription est partie. On t’écrira quand ta place sera prête.'}
- catch{dit.textContent='L’envoi n’a pas marché. Réessaie dans un instant.'}
- b.disabled=false});
-}
-</script>
+<footer>
+ <div id="confidentialite"><h2>Confidentialité</h2><p>Cette page n’utilise ni cookie ni mesure d’audience. Si tu changes le mode clair ou sombre, ton choix reste dans ton navigateur. Le formulaire envoie ton adresse et ton type d’ordinateur à un Google Form, uniquement pour gérer la bêta, avec ton accord. Pour voir, corriger ou effacer tes données, réponds à l’un de nos mails. Tu peux aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p></div>
+ <div id="mentions"><h2>Mentions légales</h2><p>Projet personnel publié par <a href="https://github.com/WazapCMD">WazapCMD</a>. Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Sans lien avec Apple, Google, OpenAI ou Anthropic.</p></div>
+</footer>
 </body>
 </html>
