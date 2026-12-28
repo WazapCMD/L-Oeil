@@ -17,8 +17,8 @@ if (S && !Oeil.calme.matches) racine.classList.add('vive');
 function suivre() {
   const H = innerHeight, b = plongee.getBoundingClientRect(), p = racine.classList.contains('vive') ? borne(-b.top / (b.height - H)) : 0;
   ecran.style.setProperty('--p', p.toFixed(3)); ecran.style.setProperty('--v1', p > .2 ? 'hidden' : 'visible'); ecran.style.setProperty('--v2', p < .47 ? 'hidden' : 'visible');
-  // au fond de la pupille, les captures avancent vers nous puis s’ouvrent en éventail
-  if (racine.classList.contains('vive')) { const q = borne((p - .16) / .5), f = $('.fond').style; f.setProperty('--e', (1 - (1 - q) ** 2).toFixed(4));
+  // au fond de la pupille, une page arrive vers nous, se couche, puis un rayon la contrôle
+  if (racine.classList.contains('vive')) { const q = borne((p - .16) / .4), f = $('.fond').style; f.setProperty('--e', (1 - (1 - q) ** 2).toFixed(4)); f.setProperty('--s', (borne((p - .5) / .38) * 1.2).toFixed(4));
     const doux = x => (x = borne(x), x * x * (3 - 2 * x)), o = $('.ecran .scene'), c = o.offsetTop + o.offsetHeight / 2, z = $('.fond'), pupille = c + (H / 2 - c) * doux(p / .62); f.transform = `translateY(${((pupille - z.offsetTop - z.offsetHeight / 2) * (1 - doux((q - .35) / .6))).toFixed(1)}px)`; f.setProperty('--o', borne(q * 8).toFixed(3)); f.setProperty('--v3', q > 0 ? 'visible' : 'hidden'); }
   $('#preuve').style.setProperty('--t', borne(($('#preuve figure').getBoundingClientRect().top - H * .25) / (H * .75)).toFixed(3));
   if (S) { S.plonge = borne(p / .62); S.jour = +jour(); }
