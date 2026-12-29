@@ -1,0 +1,11 @@
+{
+  "version": "17.3.0",
+  "date": "2026-12-29",
+  "page": "https://github.com/WazapCMD/oeil/releases/latest",
+  "nouveautes": [
+    "Moins de fausses alertes : de 14 à 0 sur cinq vrais projets",
+    "Nouveaux défauts repérés : titres cachés, mots coupés, traductions oubliées",
+    "L’Œil prévient quand une nouvelle version sort",
+    "Version Linux"
+  ]
+}
