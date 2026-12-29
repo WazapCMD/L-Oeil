@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>L’Œil : contrôle ce que ton IA a construit</title>
 <meta name="description" content="L’Œil ouvre ton site ou ton application, clique, mesure, lit le code et te montre chaque défaut avec sa preuve. En bêta sur Mac et Linux.">
@@ -42,14 +42,9 @@
  <div class="scene"></div>
  <div class="titre"><h1>L’Œil contrôle ce que ton IA a construit.</h1>
  <p><a href="#site">Œil Site<span>Contrôle un site web</span></a><a href="#appli">Œil Appli<span>Contrôle une application et son code</span></a></p></div>
- <div class="fond" aria-hidden="true"><div class="feuille">
-  <b class="enseigne">Fournil Martin</b><span class="menu">Pains<i></i>Gâteaux<i></i>Contact</span>
-  <strong>Du pain chaud dès sept heures</strong>
-  <span class="trou t1"></span><span class="trou t2"></span><span class="trou t3"></span>
-  <div class="leve l1"><span class="piece">Commander</span><em>Ce bouton ne fait rien</em></div>
-  <div class="leve l2"><span class="piece">Ouvert du mardi au dima</span><em>Texte coupé</em></div>
-  <div class="leve l3"><span class="piece"><svg viewBox="0 0 200 150"><path d="M22 98c-12-34 24-62 78-62s90 28 78 62c-5 15-22 18-78 18s-73-3-78-18ZM62 45c14 10 18 26 14 42M94 38c14 12 18 30 14 48M126 40c14 12 17 28 13 44"/></svg></span><em>Image trop lourde : 4,8 Mo</em></div>
-  <span class="rayon"></span>
+ <div class="fond"><div class="film">
+  <video id="film" src="video/pub-fr.mp4" poster="video/affiche.webp" width="720" height="1280" preload="none" playsinline muted loop aria-label="Pub de L’Œil : un site construit par une IA est contrôlé, ses défauts sont montrés puis corrigés">Ton navigateur ne lit pas cette vidéo.</video>
+  <button type="button" id="son" class="b" aria-pressed="false" hidden>Avec le son</button>
  </div></div>
  <div class="dedans"><p>Il ouvre ton projet, clique partout, mesure et lit le code. Chaque défaut arrive avec sa capture, son chiffre ou sa ligne de code.</p>
  <p>Il écrit ensuite la demande à coller dans ton IA pour le corriger, puis il vérifie que c’est réparé.</p></div>

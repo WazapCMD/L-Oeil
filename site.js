@@ -17,12 +17,21 @@ if (S && !Oeil.calme.matches) racine.classList.add('vive');
 function suivre() {
   const H = innerHeight, b = plongee.getBoundingClientRect(), p = racine.classList.contains('vive') ? borne(-b.top / (b.height - H)) : 0;
   ecran.style.setProperty('--p', p.toFixed(3)); ecran.style.setProperty('--v1', p > .2 ? 'hidden' : 'visible'); ecran.style.setProperty('--v2', p < .47 ? 'hidden' : 'visible');
-  // au fond de la pupille, une page arrive vers nous, se couche, puis un rayon la contrôle
-  if (racine.classList.contains('vive')) { const q = borne((p - .16) / .4), f = $('.fond').style; f.setProperty('--e', (1 - (1 - q) ** 2).toFixed(4)); f.setProperty('--s', (borne((p - .5) / .38) * 1.2).toFixed(4));
-    const doux = x => (x = borne(x), x * x * (3 - 2 * x)), o = $('.ecran .scene'), c = o.offsetTop + o.offsetHeight / 2, z = $('.fond'), pupille = c + (H / 2 - c) * doux(p / .62); f.transform = `translateY(${((pupille - z.offsetTop - z.offsetHeight / 2) * (1 - doux((q - .35) / .6))).toFixed(1)}px)`; f.setProperty('--o', borne(q * 8).toFixed(3)); f.setProperty('--v3', q > 0 ? 'visible' : 'hidden'); }
+  // au fond de la pupille, la vidéo arrive vers nous
+  if (racine.classList.contains('vive')) { const q = borne((p - .16) / .4), f = $('.fond').style; f.setProperty('--e', (1 - (1 - q) ** 2).toFixed(4));
+    const doux = x => (x = borne(x), x * x * (3 - 2 * x)), o = $('.ecran .scene'), c = o.offsetTop + o.offsetHeight / 2, z = $('.fond'), pupille = c + (H / 2 - c) * doux(p / .62); f.transform = `translateY(${((pupille - z.offsetTop - z.offsetHeight / 2) * (1 - doux((q - .35) / .6))).toFixed(1)}px)`; f.setProperty('--o', borne(q * 8).toFixed(3)); f.setProperty('--v3', q > 0 ? 'visible' : 'hidden'); jouer(p > .3 && b.bottom > H * .35); }
   $('#preuve').style.setProperty('--t', borne(($('#preuve figure').getBoundingClientRect().top - H * .25) / (H * .75)).toFixed(3));
   if (S) { S.plonge = borne(p / .62); S.jour = +jour(); }
 }
+// ── La vidéo : muette et seule au fond de la pupille, avec la voix si on le demande
+const film = $('#film'), son = $('#son'); let enVue = false;
+function jouer(oui) { if (oui === enVue) return; enVue = oui; if (oui) film.play().catch(() => { film.controls = true; }); else film.pause(); }
+if (racine.classList.contains('vive')) son.hidden = false; else film.controls = true;
+film.muted = true;
+son.addEventListener('click', () => {
+  film.muted = !film.muted; if (!film.muted) film.currentTime = 0; film.play().catch(() => { film.controls = true; });
+  son.textContent = film.muted ? dire('Avec le son', 'With sound') : dire('Couper le son', 'Mute'); son.setAttribute('aria-pressed', String(!film.muted));
+});
 if (S) S.avant = suivre; else addEventListener('scroll', suivre, { passive: true });
 
 if (!Oeil.calme.matches) addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const f = $('.fond').style; f.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(3)); f.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(3)); }, { passive: true });

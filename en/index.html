@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>L’Œil: checks what your AI built</title>
 <meta name="description" content="L’Œil opens your site or app, clicks, measures, reads the code and shows you every flaw with proof. In beta on Mac and Linux.">
@@ -42,14 +42,9 @@
  <div class="scene"></div>
  <div class="titre"><h1>L’Œil checks what your AI built.</h1>
  <p><a href="#site">Œil Site<span>Checks a website</span></a><a href="#appli">Œil App<span>Checks an app and its code</span></a></p></div>
- <div class="fond" aria-hidden="true"><div class="feuille">
-  <b class="enseigne">Martin’s Bakery</b><span class="menu">Bread<i></i>Cakes<i></i>Contact</span>
-  <strong>Warm bread from seven</strong>
-  <span class="trou t1"></span><span class="trou t2"></span><span class="trou t3"></span>
-  <div class="leve l1"><span class="piece">Order now</span><em>This button does nothing</em></div>
-  <div class="leve l2"><span class="piece">Open Tuesday to Sund</span><em>Text cut off</em></div>
-  <div class="leve l3"><span class="piece"><svg viewBox="0 0 200 150"><path d="M22 98c-12-34 24-62 78-62s90 28 78 62c-5 15-22 18-78 18s-73-3-78-18ZM62 45c14 10 18 26 14 42M94 38c14 12 18 30 14 48M126 40c14 12 17 28 13 44"/></svg></span><em>Image too heavy: 4.8 MB</em></div>
-  <span class="rayon"></span>
+ <div class="fond"><div class="film">
+  <video id="film" src="../video/pub-en.mp4" poster="../video/affiche.webp" width="720" height="1280" preload="none" playsinline muted loop aria-label="L’Œil ad, in English with subtitles: a site built by an AI is checked, its flaws are shown, then fixed">Your browser cannot play this video.</video>
+  <button type="button" id="son" class="b" aria-pressed="false" hidden>With sound</button>
  </div></div>
  <div class="dedans"><p>It opens your project, clicks everywhere, measures and reads the code. Every flaw comes with a screenshot, a number or a line of code.</p>
  <p>Then it writes the request to paste into your AI to fix it, and checks that the repair worked.</p></div>
