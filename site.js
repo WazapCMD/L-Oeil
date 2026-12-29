@@ -59,7 +59,7 @@ $('#indices').insertAdjacentHTML('beforeend', INDICES.map(([fr, en, n]) => `<lab
 $('#indices').addEventListener('change', () => {
   const n = [...document.querySelectorAll('#indices :checked')].reduce((s, c) => s + +c.value, 0);
   $('#points').textContent = n; score = n; regler();
-  $('#avis').textContent = n === 0 ? dire('Coche un premier indice.', 'Tick a first sign.') : n < 25 ? dire('Peu d’indices. Ton site a son caractère.', 'Few signs. Your site has its own character.') : n < 50 ? dire('On commence à reconnaître le modèle par défaut. Change d’abord l’indice qui vaut le plus.', 'The default template is starting to show. Change the sign worth the most first.') : dire('Ton site ressemble à beaucoup d’autres. Repars d’une vraie photo, d’une couleur à toi et d’un texte précis.', 'Your site looks like many others. Start again from a real photo, a colour of your own and precise text.');
+  $('#avis').textContent = n === 0 ? dire('Cochez un premier indice.', 'Tick a first sign.') : n < 25 ? dire('Peu d’indices. Votre site a son caractère.', 'Few signs. Your site has its own character.') : n < 50 ? dire('On commence à reconnaître le modèle par défaut. Changez d’abord l’indice qui vaut le plus.', 'The default template is starting to show. Change the sign worth the most first.') : dire('Votre site ressemble à beaucoup d’autres. Repartez d’une vraie photo, d’une couleur à vous et d’un texte précis.', 'Your site looks like many others. Start again from a real photo, a colour of your own and precise text.');
 });
 
 // Les demandes arrivent dans l’espace bêta : adresse, ordinateur et langue.
@@ -69,13 +69,13 @@ const f = $('#inscription'), dit = $('#retour');
 $('#mail').addEventListener('focus', () => beta.vers({ p: 1 })); $('#mail').addEventListener('blur', () => beta.vers({ p: 0 }));
 f.addEventListener('submit', async e => {
   e.preventDefault(); const d = new FormData(f); if (d.get('site')) return;
-  const b = f.querySelector('button'); b.disabled = true; dit.textContent = dire('J’envoie ton inscription…', 'Sending…');
+  const b = f.querySelector('button'); b.disabled = true; dit.textContent = dire('Envoi de votre demande…', 'Sending…');
   try {
     const r = await fetch(DEMANDE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mail: d.get('mail'), systeme: d.get('systeme'), langue: dire('fr', 'en'), site: d.get('site') || '' }), referrerPolicy: 'no-referrer' });
-    if (r.status === 400) dit.textContent = dire('Cette adresse ne semble pas valide. Vérifie-la.', 'This address does not look valid. Please check it.');
+    if (r.status === 400) dit.textContent = dire('Cette adresse ne semble pas valide. Vérifiez-la.', 'This address does not look valid. Please check it.');
     else if (!r.ok) throw 0;
-    else { f.reset(); dit.textContent = dire('Ta demande est bien arrivée. On t’écrira quand ta place sera prête.', 'We got your request. We will write to you when your place is ready.'); beta.cligner(); }
+    else { f.reset(); dit.textContent = dire('Votre demande est bien arrivée. Nous vous écrirons quand votre place sera prête.', 'We got your request. We will write to you when your place is ready.'); beta.cligner(); }
   }
-  catch { dit.textContent = dire('L’envoi n’a pas marché. Réessaie dans un instant.', 'Sending failed. Please try again in a moment.'); }
+  catch { dit.textContent = dire('L’envoi n’a pas marché. Réessayez dans un instant.', 'Sending failed. Please try again in a moment.'); }
   b.disabled = false;
 });

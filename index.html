@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://oeil-beta.wazapcmd.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>L’Œil : contrôle ce que ton IA a construit</title>
-<meta name="description" content="L’Œil ouvre ton site ou ton application, clique, mesure, lit le code et te montre chaque défaut avec sa preuve. En bêta sur Mac et Linux.">
+<title>L’Œil : contrôle ce que votre IA a construit</title>
+<meta name="description" content="L’Œil ouvre votre site ou votre application, clique, mesure, lit le code et vous montre chaque défaut avec sa preuve. En bêta sur Mac et Linux.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="L’Œil : contrôle ce que ton IA a construit">
+<meta property="og:title" content="L’Œil : contrôle ce que votre IA a construit">
 <meta property="og:description" content="Œil Site pour les sites, Œil Appli pour les applications. Chaque défaut est montré avec sa preuve.">
-<meta property="og:image" content="https://wazapcmd.github.io/L-Oeil/apercu.jpg">
+<meta property="og:image" content="https://wazapcmd.github.io/L-Oeil/apercu.jpg?v=c4b069fd">
 <meta property="og:image:alt" content="Un grand œil dessiné en caractères">
 <meta property="og:url" content="https://wazapcmd.github.io/L-Oeil/">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <script src="theme.js?v=9c24cac0"></script>
 <script src="oeil.js?v=5886a78f"></script>
 <script src="scene.js?v=ce1d73e5" defer></script>
-<script src="site.js?v=1d919495" defer></script>
+<script src="site.js?v=bdc638a3" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "L’Œil", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux", "softwareVersion": "17.3.0", "url": "https://wazapcmd.github.io/L-Oeil/", "description": "Contrôle les sites et les applications construits avec une IA, avec des preuves."}</script>
 </head>
 <body>
@@ -40,25 +40,25 @@
 <main id="contenu">
 <section class="plongee" id="haut"><div class="ecran">
  <div class="scene"></div>
- <div class="titre"><h1>L’Œil contrôle ce que ton IA a construit.</h1>
+ <div class="titre"><h1>L’Œil contrôle ce que votre IA a construit.</h1>
  <p><a href="#site">Œil Site<span>Contrôle un site web</span></a><a href="#appli">Œil Appli<span>Contrôle une application et son code</span></a></p></div>
  <div class="fond"><div class="film">
-  <video id="film" src="video/pub-fr.mp4?v=4c7727ad" poster="video/affiche.webp?v=7029c030" width="720" height="1280" preload="none" playsinline muted loop aria-label="Pub de L’Œil : un site construit par une IA est contrôlé, ses défauts sont montrés puis corrigés">Ton navigateur ne lit pas cette vidéo.</video>
+  <video id="film" src="video/pub-fr.mp4?v=4c7727ad" poster="video/affiche.webp?v=7029c030" width="720" height="1280" preload="none" playsinline muted loop aria-label="Pub de L’Œil : un site construit par une IA est contrôlé, ses défauts sont montrés puis corrigés">Votre navigateur ne lit pas cette vidéo.</video>
   <button type="button" id="son" class="b" aria-pressed="false" hidden>Avec le son</button>
  </div></div>
- <div class="dedans"><p>Il ouvre ton projet, clique partout, mesure et lit le code. Chaque défaut arrive avec sa capture, son chiffre ou sa ligne de code.</p>
- <p>Il écrit ensuite la demande à coller dans ton IA pour le corriger, puis il vérifie que c’est réparé.</p></div>
+ <div class="dedans"><p>Il ouvre votre projet, clique partout, mesure et lit le code. Chaque défaut arrive avec sa capture, son chiffre ou sa ligne de code.</p>
+ <p>Il écrit ensuite la demande à coller dans votre IA pour le corriger, puis il vérifie que c’est réparé.</p></div>
 </div></section>
 
 <section id="site">
  <h2>Œil Site</h2>
- <p class="chapeau">Colle une adresse. Il visite les pages dans Chrome, sur ordinateur et sur téléphone. Sur Mac, il compare aussi dans le moteur de Safari.</p>
+ <p class="chapeau">Collez une adresse. Il visite les pages dans Chrome, sur ordinateur et sur téléphone. Sur Mac, il compare aussi dans le moteur de Safari.</p>
  <dl class="regard">
   <div><div><dt>Marche</dt><dd>Il suit les liens et les redirections, appuie sur les boutons et repère ceux qui ne font rien. Il ne touche ni aux achats ni aux envois.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/marche-tel-sombre.webp" width="756" height="734"><img src="img/marche-sombre.webp" width="1464" height="644" loading="lazy" alt="Capture de L’Œil : un lien cassé, avec l’adresse qui répond 404"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/marche-tel-clair.webp" width="756" height="734"><img src="img/marche-clair.webp" width="1464" height="644" loading="lazy" alt="Capture de L’Œil : un lien cassé, avec l’adresse qui répond 404"></picture></figure></div>
   <div><div><dt>Affichage</dt><dd>Textes coupés, superposés, trop pâles ou trop petits. Le défaut est encadré sur la capture.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/affichage-tel-sombre.webp" width="756" height="1120"><img src="img/affichage-sombre.webp" width="1464" height="1240" loading="lazy" alt="Capture de L’Œil : le titre coupé est encadré en rouge sur l’image du téléphone"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/affichage-tel-clair.webp" width="756" height="1120"><img src="img/affichage-clair.webp" width="1464" height="1240" loading="lazy" alt="Capture de L’Œil : le titre coupé est encadré en rouge sur l’image du téléphone"></picture></figure></div>
   <div><div><dt>Vitesse</dt><dd>Il simule un téléphone lent en 4G, puis chronomètre l’affichage et la fluidité du défilement.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/vitesse-tel-sombre.webp" width="756" height="1120"><img src="img/vitesse-sombre.webp" width="1464" height="940" loading="lazy" alt="Capture de L’Œil : tableau des mesures, contenu principal affiché en 9,3 secondes"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/vitesse-tel-clair.webp" width="756" height="1120"><img src="img/vitesse-clair.webp" width="1464" height="940" loading="lazy" alt="Capture de L’Œil : tableau des mesures, contenu principal affiché en 9,3 secondes"></picture></figure></div>
-  <div><div><dt>Sécurité</dt><dd>Clés visibles, cookies mal protégés, composants avec une faille connue. Si le site est à toi, il cherche aussi les fichiers privés et les bases laissées ouvertes.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/securite-tel-sombre.webp" width="756" height="732"><img src="img/securite-sombre.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : le fichier privé .env est accessible à tous"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/securite-tel-clair.webp" width="756" height="732"><img src="img/securite-clair.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : le fichier privé .env est accessible à tous"></picture></figure></div>
-  <div><div><dt>RGPD</dt><dd>Il regarde ce qui part avant ton accord, puis il clique sur « Refuser » pour voir si le refus est respecté.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/rgpd-tel-sombre.webp" width="756" height="778"><img src="img/rgpd-sombre.webp" width="1464" height="688" loading="lazy" alt="Capture de L’Œil : un cookie de suivi est encore posé après le refus"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/rgpd-tel-clair.webp" width="756" height="778"><img src="img/rgpd-clair.webp" width="1464" height="688" loading="lazy" alt="Capture de L’Œil : un cookie de suivi est encore posé après le refus"></picture></figure></div>
+  <div><div><dt>Sécurité</dt><dd>Clés visibles, cookies mal protégés, composants avec une faille connue. Si le site est à vous, il cherche aussi les fichiers privés et les bases laissées ouvertes.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/securite-tel-sombre.webp" width="756" height="732"><img src="img/securite-sombre.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : le fichier privé .env est accessible à tous"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/securite-tel-clair.webp" width="756" height="732"><img src="img/securite-clair.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : le fichier privé .env est accessible à tous"></picture></figure></div>
+  <div><div><dt>RGPD</dt><dd>Il regarde ce qui part avant votre accord, puis il clique sur « Refuser » pour voir si le refus est respecté.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/rgpd-tel-sombre.webp" width="756" height="778"><img src="img/rgpd-sombre.webp" width="1464" height="688" loading="lazy" alt="Capture de L’Œil : un cookie de suivi est encore posé après le refus"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/rgpd-tel-clair.webp" width="756" height="778"><img src="img/rgpd-clair.webp" width="1464" height="688" loading="lazy" alt="Capture de L’Œil : un cookie de suivi est encore posé après le refus"></picture></figure></div>
   <div><div><dt>Google</dt><dd>Titres, descriptions, plan du site, aperçu quand on partage le lien.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/google-tel-sombre.webp" width="756" height="778"><img src="img/google-sombre.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : aperçu de partage incomplet"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/google-tel-clair.webp" width="756" height="778"><img src="img/google-clair.webp" width="1464" height="642" loading="lazy" alt="Capture de L’Œil : aperçu de partage incomplet"></picture></figure></div>
  </dl>
  <p class="note">Ces captures viennent de l’application. Le site de poterie est un site d’essai, abîmé exprès, puis contrôlé pour de vrai.</p>
@@ -66,18 +66,18 @@
 
 <section id="appli">
  <h2>Œil Appli</h2>
- <p class="chapeau">Donne-lui le dossier du code, celui d’une application ou d’un site. Sur Mac, il peut aussi ouvrir l’application et la mesurer.</p>
- <div class="ligne"><div><h3>Il suit ce que tape le visiteur</h3><p>Ici, le numéro de facture arrive tel quel dans la base. Quelqu’un peut y glisser une commande et lire les factures des autres. L’Œil te donne la ligne et la correction.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/faille-tel-sombre.webp" width="756" height="1052"><img src="img/faille-sombre.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/faille-tel-clair.webp" width="756" height="962"><img src="img/faille-clair.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture></figure></div>
+ <p class="chapeau">Donnez-lui le dossier du code, celui d’une application ou d’un site. Sur Mac, il peut aussi ouvrir l’application et la mesurer.</p>
+ <div class="ligne"><div><h3>Il suit ce que tape le visiteur</h3><p>Ici, le numéro de facture arrive tel quel dans la base. Quelqu’un peut y glisser une commande et lire les factures des autres. L’Œil vous donne la ligne et la correction.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/faille-tel-sombre.webp" width="756" height="1052"><img src="img/faille-sombre.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/faille-tel-clair.webp" width="756" height="962"><img src="img/faille-clair.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture></figure></div>
  <div class="ligne"><div><h3>Dans le code</h3><p>Pages d’administration sans contrôle, prix envoyé par le navigateur, mots de passe oubliés, IBAN ou numéros de sécurité sociale rangés dans le projet, fonctions vides, paquets inventés par l’IA.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/donnees-tel-sombre.webp" width="756" height="850"><img src="img/donnees-sombre.webp" width="1464" height="716" loading="lazy" alt="Capture de L’Œil : un IBAN trouvé dans le fichier clients.csv"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/donnees-tel-clair.webp" width="756" height="850"><img src="img/donnees-clair.webp" width="1464" height="716" loading="lazy" alt="Capture de L’Œil : un IBAN trouvé dans le fichier clients.csv"></picture></figure></div>
- <div class="ligne"><div><h3>En marche</h3><p>Si tu l’autorises, il lance les tests du projet sur une copie. Il ouvre aussi l’appli et mesure son démarrage, sa mémoire et ce qu’elle consomme quand tu n’y touches pas.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/mesures-tel-sombre.webp" width="756" height="1120"><img src="img/mesures-sombre.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/mesures-tel-clair.webp" width="756" height="1120"><img src="img/mesures-clair.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture></figure></div>
+ <div class="ligne"><div><h3>En marche</h3><p>Si vous l’autorisez, il lance les tests du projet sur une copie. Il ouvre aussi l’appli et mesure son démarrage, sa mémoire et ce qu’elle consomme quand vous n’y touchez pas.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/mesures-tel-sombre.webp" width="756" height="1120"><img src="img/mesures-sombre.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/mesures-tel-clair.webp" width="756" height="1120"><img src="img/mesures-clair.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture></figure></div>
 </section>
 
 <section id="style">
  <h2>Est-ce que ça fait trop IA ?</h2>
- <p class="chapeau">Coche ce que tu vois sur ton site. L’Œil cherche 31 indices de ce genre ; en voici dix, avec leurs vrais points.</p>
+ <p class="chapeau">Cochez ce que vous voyez sur votre site. L’Œil cherche 31 indices de ce genre ; en voici dix, avec leurs vrais points.</p>
  <div class="test">
-  <fieldset id="indices"><legend class="cache">Indices visibles sur ton site</legend></fieldset>
-  <div class="verdict"><canvas data-oeil aria-hidden="true"></canvas><p role="status"><strong id="points">0</strong><span id="avis">Coche un premier indice.</span></p></div>
+  <fieldset id="indices"><legend class="cache">Indices visibles sur votre site</legend></fieldset>
+  <div class="verdict"><canvas data-oeil aria-hidden="true"></canvas><p role="status"><strong id="points">0</strong><span id="avis">Cochez un premier indice.</span></p></div>
  </div>
  <p class="note">Le total mesure une ressemblance avec les pages que les IA produisent par défaut. Il ne prouve pas qu’une IA a fait le site.</p>
 </section>
@@ -94,16 +94,16 @@
 
 <section id="beta">
  <div class="deux">
-  <div><canvas data-oeil aria-hidden="true"></canvas><h2>Essayer la bêta</h2><p class="chapeau">L’Œil est en bêta sur Mac (puce Apple, M1 et suivants) et sur Linux. Laisse ton adresse pour recevoir une invitation. La version Windows est en préparation : on t’écrira quand elle sortira.</p></div>
+  <div><canvas data-oeil aria-hidden="true"></canvas><h2>Essayer la bêta</h2><p class="chapeau">L’Œil est en bêta sur Mac (puce Apple, M1 et suivants) et sur Linux. Laissez votre adresse pour recevoir une invitation. La version Windows est en préparation : nous vous écrirons à sa sortie.</p></div>
   <form id="inscription">
-   <label for="mail">Ton adresse mail</label><input type="email" id="mail" name="mail" required autocomplete="email" placeholder="prenom@exemple.fr">
-   <fieldset><legend>Ton ordinateur</legend><div class="choix">
+   <label for="mail">Votre adresse mail</label><input type="email" id="mail" name="mail" required autocomplete="email" placeholder="prenom@exemple.fr">
+   <fieldset><legend>Votre ordinateur</legend><div class="choix">
     <label><input type="radio" name="systeme" value="Mac" required><span>Mac</span></label>
     <label><input type="radio" name="systeme" value="Windows"><span>Windows</span></label>
     <label><input type="radio" name="systeme" value="Linux"><span>Linux</span></label></div></fieldset>
    <label class="piege" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
    <button class="b">M’inscrire</button>
-   <p class="note">Ton adresse sert seulement à t’écrire pour la bêta. <a href="#confidentialite">Confidentialité et données</a></p>
+   <p class="note">Votre adresse sert seulement à vous écrire pour la bêta. <a href="#confidentialite">Confidentialité et données</a></p>
    <p id="retour" role="status"></p>
   </form>
  </div>
@@ -111,7 +111,7 @@
 </main>
 
 <footer>
- <div id="confidentialite"><h2>Confidentialité</h2><p>Cette page n’utilise ni cookie ni mesure d’audience. Si tu changes le mode clair ou sombre, ton choix reste dans ton navigateur. Avec ton accord, le formulaire envoie ton adresse, ton type d’ordinateur et ta langue à notre espace bêta, hébergé par Cloudflare, uniquement pour gérer la bêta. Si tu es invité, cet espace garde un cookie pour te reconnaître et note quelles versions tu télécharges. Pour voir, corriger ou effacer tes données, réponds à l’un de nos mails. Tu peux aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p></div>
+ <div id="confidentialite"><h2>Confidentialité</h2><p>Cette page n’utilise ni cookie ni mesure d’audience. Si vous changez le mode clair ou sombre, votre choix reste dans votre navigateur. Avec votre accord, le formulaire envoie votre adresse, votre type d’ordinateur et votre langue à notre espace bêta, hébergé par Cloudflare, uniquement pour gérer la bêta. Si vous êtes invité, cet espace garde un cookie pour vous reconnaître et note quelles versions vous téléchargez. Pour voir, corriger ou effacer vos données, répondez à l’un de nos mails. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p></div>
  <div id="mentions"><h2>Mentions légales</h2><p>Projet personnel publié par <a href="https://github.com/WazapCMD">WazapCMD</a>. Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Espace bêta : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Sans lien avec Apple, Google, OpenAI ou Anthropic.</p></div>
 </footer>
 </body>
