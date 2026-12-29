@@ -62,16 +62,20 @@ $('#indices').addEventListener('change', () => {
   $('#avis').textContent = n === 0 ? dire('Coche un premier indice.', 'Tick a first sign.') : n < 25 ? dire('Peu d’indices. Ton site a son caractère.', 'Few signs. Your site has its own character.') : n < 50 ? dire('On commence à reconnaître le modèle par défaut. Change d’abord l’indice qui vaut le plus.', 'The default template is starting to show. Change the sign worth the most first.') : dire('Ton site ressemble à beaucoup d’autres. Repars d’une vraie photo, d’une couleur à toi et d’un texte précis.', 'Your site looks like many others. Start again from a real photo, a colour of your own and precise text.');
 });
 
-// Les inscriptions arrivent dans un Google Form : adresse, puis ordinateur.
-const INSCRIPTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdW0UiiobwPjwaXTYyNcfHAU472WQzFkWZdAj0_THjevdXyuA/formResponse', CHAMPS = { mail: 'entry.1566161204', systeme: 'entry.104034888' };
+// Les demandes arrivent dans l’espace bêta : adresse, ordinateur et langue.
+const DEMANDE = 'https://oeil-beta.wazapcmd.workers.dev/demande';
 const f = $('#inscription'), dit = $('#retour');
 // L’œil se ferme pendant que tu écris ton adresse
 $('#mail').addEventListener('focus', () => beta.vers({ p: 1 })); $('#mail').addEventListener('blur', () => beta.vers({ p: 0 }));
 f.addEventListener('submit', async e => {
   e.preventDefault(); const d = new FormData(f); if (d.get('site')) return;
   const b = f.querySelector('button'); b.disabled = true; dit.textContent = dire('J’envoie ton inscription…', 'Sending…');
-  // Google ne laisse pas lire sa réponse : on sait seulement que l’envoi est parti.
-  try { await fetch(INSCRIPTION, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(Object.entries(CHAMPS).map(([k, q]) => [q, d.get(k)])), referrerPolicy: 'no-referrer' }); f.reset(); dit.textContent = dire('Ton inscription est partie. On t’écrira quand ta place sera prête.', 'Your sign-up has been sent. We will write to you when your place is ready.'); beta.cligner(); }
+  try {
+    const r = await fetch(DEMANDE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mail: d.get('mail'), systeme: d.get('systeme'), langue: dire('fr', 'en'), site: d.get('site') || '' }), referrerPolicy: 'no-referrer' });
+    if (r.status === 400) dit.textContent = dire('Cette adresse ne semble pas valide. Vérifie-la.', 'This address does not look valid. Please check it.');
+    else if (!r.ok) throw 0;
+    else { f.reset(); dit.textContent = dire('Ta demande est bien arrivée. On t’écrira quand ta place sera prête.', 'We got your request. We will write to you when your place is ready.'); beta.cligner(); }
+  }
   catch { dit.textContent = dire('L’envoi n’a pas marché. Réessaie dans un instant.', 'Sending failed. Please try again in a moment.'); }
   b.disabled = false;
 });
