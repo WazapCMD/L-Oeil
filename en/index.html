@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>L’Œil: checks what your AI built</title>
-<meta name="description" content="L’Œil opens your site or app, clicks, measures, reads the code and shows you every flaw with proof. In beta on Mac.">
+<meta name="description" content="L’Œil opens your site or app, clicks, measures, reads the code and shows you every flaw with proof. In beta on Mac and Linux.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="L’Œil: checks what your AI built">
@@ -26,7 +26,7 @@
 <script src="../oeil.js"></script>
 <script src="../scene.js" defer></script>
 <script src="../site.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "L’Œil", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "softwareVersion": "17.0.0", "url": "https://wazapcmd.github.io/L-Oeil/en/", "description": "Checks websites and apps built with AI, with proof."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "L’Œil", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux", "softwareVersion": "17.3.0", "url": "https://wazapcmd.github.io/L-Oeil/en/", "description": "Checks websites and apps built with AI, with proof."}</script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -57,7 +57,7 @@
 
 <section id="site">
  <h2>Œil Site</h2>
- <p class="chapeau">Paste an address. It visits the pages in Chrome, then compares them in Safari’s engine, on desktop and on phone.</p>
+ <p class="chapeau">Paste an address. It visits the pages in Chrome, on desktop and on phone. On Mac, it also compares them in Safari’s engine.</p>
  <dl class="regard">
   <div><div><dt>Works</dt><dd>It follows links and redirects, presses buttons and spots the ones that do nothing. It never touches purchases or submissions.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="../img/marche-tel-sombre.webp" width="756" height="734"><img src="../img/marche-sombre.webp" width="1464" height="644" loading="lazy" alt="L’Œil screenshot: a broken link, with the address answering 404"></picture><picture class="clair"><source media="(max-width:760px)" srcset="../img/marche-tel-clair.webp" width="756" height="734"><img src="../img/marche-clair.webp" width="1464" height="644" loading="lazy" alt="L’Œil screenshot: a broken link, with the address answering 404"></picture></figure></div>
   <div><div><dt>Display</dt><dd>Text that is cut off, overlapping, too pale or too small. The flaw is framed on the screenshot.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="../img/affichage-tel-sombre.webp" width="756" height="1120"><img src="../img/affichage-sombre.webp" width="1464" height="1240" loading="lazy" alt="L’Œil screenshot: the cut-off title is framed in red on the phone image"></picture><picture class="clair"><source media="(max-width:760px)" srcset="../img/affichage-tel-clair.webp" width="756" height="1120"><img src="../img/affichage-clair.webp" width="1464" height="1240" loading="lazy" alt="L’Œil screenshot: the cut-off title is framed in red on the phone image"></picture></figure></div>
@@ -71,7 +71,7 @@
 
 <section id="appli">
  <h2>Œil App</h2>
- <p class="chapeau">Give it a Mac app, the folder with its code, or both. The code can also be a website’s.</p>
+ <p class="chapeau">Give it a code folder, from an app or a website. On Mac, it can also open the app and measure it.</p>
  <div class="ligne"><div><h3>It follows what the visitor types</h3><p>Here, the invoice number goes straight into the database. Someone could slip in a command and read other people’s invoices. L’Œil gives you the line and the fix.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="../img/faille-tel-sombre.webp" width="756" height="1052"><img src="../img/faille-sombre.webp" width="1464" height="962" loading="lazy" alt="L’Œil screenshot: a dangerous SQL query, with the line of code"></picture><picture class="clair"><source media="(max-width:760px)" srcset="../img/faille-tel-clair.webp" width="756" height="962"><img src="../img/faille-clair.webp" width="1464" height="962" loading="lazy" alt="L’Œil screenshot: a dangerous SQL query, with the line of code"></picture></figure></div>
  <div class="ligne"><div><h3>In the code</h3><p>Unprotected admin pages, prices sent by the browser, forgotten passwords, bank or social security numbers stored in the project, empty functions, packages the AI made up.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="../img/donnees-tel-sombre.webp" width="756" height="850"><img src="../img/donnees-sombre.webp" width="1464" height="716" loading="lazy" alt="L’Œil screenshot: a bank account number found in clients.csv"></picture><picture class="clair"><source media="(max-width:760px)" srcset="../img/donnees-tel-clair.webp" width="756" height="850"><img src="../img/donnees-clair.webp" width="1464" height="716" loading="lazy" alt="L’Œil screenshot: a bank account number found in clients.csv"></picture></figure></div>
  <div class="ligne"><div><h3>Running</h3><p>With your permission, it runs the project’s tests on a copy. It also opens the app and measures its startup, its memory and what it uses while you leave it alone.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="../img/mesures-tel-sombre.webp" width="756" height="1120"><img src="../img/mesures-sombre.webp" width="1464" height="1132" loading="lazy" alt="L’Œil screenshot: measurements of its own app, opened in 0.33 seconds"></picture><picture class="clair"><source media="(max-width:760px)" srcset="../img/mesures-tel-clair.webp" width="756" height="1120"><img src="../img/mesures-clair.webp" width="1464" height="1132" loading="lazy" alt="L’Œil screenshot: measurements of its own app, opened in 0.33 seconds"></picture></figure></div>
@@ -99,7 +99,7 @@
 
 <section id="beta">
  <div class="deux">
-  <div><canvas data-oeil aria-hidden="true"></canvas><h2>Try the beta</h2><p class="chapeau">L’Œil 17 runs on Macs with an Apple chip (M1 and later). The app is in French for now. Leave your address to get an invitation. For other computers, we will write to you if a version comes out.</p></div>
+  <div><canvas data-oeil aria-hidden="true"></canvas><h2>Try the beta</h2><p class="chapeau">L’Œil is in beta on Mac (Apple chip, M1 and later) and on Linux. The app is in French for now. Leave your address to get an invitation. A Windows version is in the works: we will write to you when it is out.</p></div>
   <form id="inscription">
    <label for="mail">Your email address</label><input type="email" id="mail" name="mail" required autocomplete="email" placeholder="name@example.com">
    <fieldset><legend>Your computer</legend><div class="choix">

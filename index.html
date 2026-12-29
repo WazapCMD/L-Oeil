@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>L’Œil : contrôle ce que ton IA a construit</title>
-<meta name="description" content="L’Œil ouvre ton site ou ton application, clique, mesure, lit le code et te montre chaque défaut avec sa preuve. En bêta sur Mac.">
+<meta name="description" content="L’Œil ouvre ton site ou ton application, clique, mesure, lit le code et te montre chaque défaut avec sa preuve. En bêta sur Mac et Linux.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="L’Œil : contrôle ce que ton IA a construit">
@@ -26,7 +26,7 @@
 <script src="oeil.js"></script>
 <script src="scene.js" defer></script>
 <script src="site.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "L’Œil", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "softwareVersion": "17.0.0", "url": "https://wazapcmd.github.io/L-Oeil/", "description": "Contrôle les sites et les applications construits avec une IA, avec des preuves."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "L’Œil", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux", "softwareVersion": "17.3.0", "url": "https://wazapcmd.github.io/L-Oeil/", "description": "Contrôle les sites et les applications construits avec une IA, avec des preuves."}</script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -57,7 +57,7 @@
 
 <section id="site">
  <h2>Œil Site</h2>
- <p class="chapeau">Colle une adresse. Il visite les pages dans Chrome, puis compare dans le moteur de Safari, sur ordinateur et sur téléphone.</p>
+ <p class="chapeau">Colle une adresse. Il visite les pages dans Chrome, sur ordinateur et sur téléphone. Sur Mac, il compare aussi dans le moteur de Safari.</p>
  <dl class="regard">
   <div><div><dt>Marche</dt><dd>Il suit les liens et les redirections, appuie sur les boutons et repère ceux qui ne font rien. Il ne touche ni aux achats ni aux envois.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/marche-tel-sombre.webp" width="756" height="734"><img src="img/marche-sombre.webp" width="1464" height="644" loading="lazy" alt="Capture de L’Œil : un lien cassé, avec l’adresse qui répond 404"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/marche-tel-clair.webp" width="756" height="734"><img src="img/marche-clair.webp" width="1464" height="644" loading="lazy" alt="Capture de L’Œil : un lien cassé, avec l’adresse qui répond 404"></picture></figure></div>
   <div><div><dt>Affichage</dt><dd>Textes coupés, superposés, trop pâles ou trop petits. Le défaut est encadré sur la capture.</dd></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/affichage-tel-sombre.webp" width="756" height="1120"><img src="img/affichage-sombre.webp" width="1464" height="1240" loading="lazy" alt="Capture de L’Œil : le titre coupé est encadré en rouge sur l’image du téléphone"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/affichage-tel-clair.webp" width="756" height="1120"><img src="img/affichage-clair.webp" width="1464" height="1240" loading="lazy" alt="Capture de L’Œil : le titre coupé est encadré en rouge sur l’image du téléphone"></picture></figure></div>
@@ -71,7 +71,7 @@
 
 <section id="appli">
  <h2>Œil Appli</h2>
- <p class="chapeau">Donne-lui une application Mac, le dossier de son code, ou les deux. Le code peut aussi être celui d’un site.</p>
+ <p class="chapeau">Donne-lui le dossier du code, celui d’une application ou d’un site. Sur Mac, il peut aussi ouvrir l’application et la mesurer.</p>
  <div class="ligne"><div><h3>Il suit ce que tape le visiteur</h3><p>Ici, le numéro de facture arrive tel quel dans la base. Quelqu’un peut y glisser une commande et lire les factures des autres. L’Œil te donne la ligne et la correction.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/faille-tel-sombre.webp" width="756" height="1052"><img src="img/faille-sombre.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/faille-tel-clair.webp" width="756" height="962"><img src="img/faille-clair.webp" width="1464" height="962" loading="lazy" alt="Capture de L’Œil : une requête SQL dangereuse, avec la ligne de code en cause"></picture></figure></div>
  <div class="ligne"><div><h3>Dans le code</h3><p>Pages d’administration sans contrôle, prix envoyé par le navigateur, mots de passe oubliés, IBAN ou numéros de sécurité sociale rangés dans le projet, fonctions vides, paquets inventés par l’IA.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/donnees-tel-sombre.webp" width="756" height="850"><img src="img/donnees-sombre.webp" width="1464" height="716" loading="lazy" alt="Capture de L’Œil : un IBAN trouvé dans le fichier clients.csv"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/donnees-tel-clair.webp" width="756" height="850"><img src="img/donnees-clair.webp" width="1464" height="716" loading="lazy" alt="Capture de L’Œil : un IBAN trouvé dans le fichier clients.csv"></picture></figure></div>
  <div class="ligne"><div><h3>En marche</h3><p>Si tu l’autorises, il lance les tests du projet sur une copie. Il ouvre aussi l’appli et mesure son démarrage, sa mémoire et ce qu’elle consomme quand tu n’y touches pas.</p></div><figure><picture class="nuit"><source media="(max-width:760px)" srcset="img/mesures-tel-sombre.webp" width="756" height="1120"><img src="img/mesures-sombre.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture><picture class="clair"><source media="(max-width:760px)" srcset="img/mesures-tel-clair.webp" width="756" height="1120"><img src="img/mesures-clair.webp" width="1464" height="1132" loading="lazy" alt="Capture de L’Œil : mesures de sa propre application, ouverte en 0,33 seconde"></picture></figure></div>
@@ -99,7 +99,7 @@
 
 <section id="beta">
  <div class="deux">
-  <div><canvas data-oeil aria-hidden="true"></canvas><h2>Essayer la bêta</h2><p class="chapeau">L’Œil 17 fonctionne sur les Mac à puce Apple (M1 et suivants). Laisse ton adresse pour recevoir une invitation. Pour les autres ordinateurs, on t’écrira si une version sort.</p></div>
+  <div><canvas data-oeil aria-hidden="true"></canvas><h2>Essayer la bêta</h2><p class="chapeau">L’Œil est en bêta sur Mac (puce Apple, M1 et suivants) et sur Linux. Laisse ton adresse pour recevoir une invitation. La version Windows est en préparation : on t’écrira quand elle sortira.</p></div>
   <form id="inscription">
    <label for="mail">Ton adresse mail</label><input type="email" id="mail" name="mail" required autocomplete="email" placeholder="prenom@exemple.fr">
    <fieldset><legend>Ton ordinateur</legend><div class="choix">
